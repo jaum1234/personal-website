@@ -18,5 +18,5 @@
 ## Handoff
 
 **Settled mid-build:** none.
-**Dispatched:** none.
+**Dispatched:** Verifier at f3add50 (code unchanged since 28a58d7); returned.
 **Walked:** Playwright Chromium opened `/` in terminal mode, submitted help and each profile command, followed the mode controls by keyboard, switched PT to EN and back, checked the contact link, and navigated the web experience section. Both modes were exercised at 320, 768, and 1440 CSS pixels; the no-JavaScript web view was checked separately.
