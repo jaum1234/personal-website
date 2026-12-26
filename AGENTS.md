@@ -21,5 +21,17 @@ Every new feature, feature enhancement or bug fix must pass through a PLAN -> IM
 
 Implementation and verification phases must be done by independent subagents, each using GPT Luna 6 as model. The code author must never verify their own code. 
 
-Review phase is where the code review takes place. It must also be done by an independent subagent, using GPT-6.1 Terra as model. To fetch diff, run `git fetch origin master` and `git diff origin/master HEAD`. The review subagent must not be the author of the code being reviewed.
+Review phase is where the code review takes place. It must also be done by an independent subagent, using GPT-6.1 Terra as model. The review subagent must not be the author of the code being reviewed.
+
+Review the changes from the last reviewed commit through the current `HEAD`.
+The last reviewed commit is recorded as a full commit hash in the tracked
+`.last-reviewed-commit` file at the repository root. If that file does not
+exist because no review has taken place yet, use the first repository commit
+as the reference (`git rev-list --max-parents=0 HEAD`). Inspect the changes
+with `git diff <reference> HEAD`.
+
+After each code review, record the full hash of the `HEAD` that was reviewed
+in `.last-reviewed-commit` and commit that update. Record the reviewed
+commit, not the later commit that records the hash, so future reviews can
+include any changes made after the review.
 
