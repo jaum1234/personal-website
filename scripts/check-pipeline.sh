@@ -2,11 +2,11 @@
 set -eu
 
 npm ci --ignore-scripts
-printf '%s\n' 'Pipeline job 1/3: Node tests'
+printf '%s\n' 'Pipeline checks 1/3: Node tests'
 npm run test:unit
 
-printf '%s\n' 'Pipeline job 2/3: Playwright'
+printf '%s\n' 'Pipeline checks 2/3: Playwright'
 npm run test:docker
 
-printf '%s\n' 'Pipeline job 3/3: Lighthouse SEO (must score 100)'
+printf '%s\n' 'Pipeline checks 3/3: Lighthouse SEO (must score 100)'
 npm run audit:seo:docker

@@ -5,7 +5,7 @@ on:
   pull_request:
 
 jobs:
-  quality:
+  playwright:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -19,5 +19,16 @@ jobs:
         run: npm run test:unit
       - name: Playwright
         run: npm run test:docker
+
+  lighthouse:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install dependencies
+        run: npm ci --ignore-scripts
       - name: Lighthouse SEO
         run: npm run audit:seo:docker

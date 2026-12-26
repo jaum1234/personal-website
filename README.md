@@ -53,8 +53,9 @@ can run the same gate manually with `npm run check:precommit`.
 
 ## CI quality pipeline
 
-Pushes and pull requests run separate Node tests, Playwright, and Lighthouse SEO
-steps. The Playwright and Lighthouse steps invoke the same commands as the local
+Pushes and pull requests run Playwright and Lighthouse SEO in independent jobs.
+The Playwright job runs Node tests and Playwright; both jobs install dependencies
+independently. They invoke the same commands as the local
 `npm run check:pipeline` gate: `npm run test:docker` and
 `npm run audit:seo:docker`. Run `npm run check:pipeline` locally to run all
 checks fail-fast; it installs dependencies, runs the Node test suites, runs

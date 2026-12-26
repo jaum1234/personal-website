@@ -24,19 +24,35 @@ test('the shared pipeline runs Node tests, Playwright, and Lighthouse as fail-fa
   assert.match(lighthouse, /SEO_URL=http:\/\/127\.0\.0\.1:4173\//);
 });
 
-test('push and pull request workflows use the documented shared pipeline command', () => {
+test('push and pull request workflows run Playwright and Lighthouse in independent jobs', () => {
   const pkg = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8'));
   const workflow = fs.readFileSync(path.join(root, '.github/workflows/quality.yml'), 'utf8');
   const readme = fs.readFileSync(path.join(root, 'README.md'), 'utf8');
   assert.equal(pkg.scripts['check:pipeline'], './scripts/check-pipeline.sh');
   assert.match(workflow, /push:/);
   assert.match(workflow, /pull_request:/);
-  assert.match(workflow, /name: Node tests[\s\S]*?run: npm run test:unit/);
-  assert.match(workflow, /name: Playwright[\s\S]*?run: npm run test:docker/);
-  assert.match(workflow, /name: Lighthouse SEO[\s\S]*?run: npm run audit:seo:docker/);
+  const jobsSection = workflow.split(/^jobs:\s*$/m)[1];
+  assert.ok(jobsSection, 'workflow declares jobs');
+  const jobHeaders = [...jobsSection.matchAll(/^  ([\w-]+):\s*$/gm)];
+  assert.deepEqual(jobHeaders.map(([, name]) => name), ['playwright', 'lighthouse']);
+  const jobs = new Map(jobHeaders.map(([header, name], index) => {
+    const start = jobHeaders[index].index;
+    const end = jobHeaders[index + 1]?.index ?? jobsSection.length;
+    return [name, jobsSection.slice(start + header.length, end)];
+  }));
+  const playwright = jobs.get('playwright');
+  const lighthouse = jobs.get('lighthouse');
+  assert.match(playwright, /run: npm ci --ignore-scripts/);
+  assert.match(playwright, /name: Node tests[\s\S]*?run: npm run test:unit/);
+  assert.match(playwright, /name: Playwright[\s\S]*?run: npm run test:docker/);
+  assert.doesNotMatch(playwright, /audit:seo/);
+  assert.match(lighthouse, /run: npm ci --ignore-scripts/);
+  assert.match(lighthouse, /name: Lighthouse SEO[\s\S]*?run: npm run audit:seo:docker/);
+  assert.doesNotMatch(lighthouse, /test:unit|test:docker/);
+  assert.doesNotMatch(`${playwright}\n${lighthouse}`, /^\s+needs:/m);
   assert.doesNotMatch(workflow, /run: npm run check:pipeline/);
   assert.match(readme, /npm run check:pipeline/);
-  assert.match(readme, /separate[\s\S]*steps/i);
+  assert.match(readme, /independent jobs/i);
 });
 
 test('Playwright discovers browser specs but not Node test-runner files', () => {
