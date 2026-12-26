@@ -1,0 +1,5 @@
+#!/bin/sh
+set -eu
+
+repo=$(git rev-parse --show-toplevel)
+exec node "$repo/scripts/check-commit-message.js" "$1"
