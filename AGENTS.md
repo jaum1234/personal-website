@@ -17,6 +17,9 @@ interactive terminal-style experience. Playwright tests live in `tests/`;
 
 # Development philosophy
 
-Every new feature, feature enhancement or bug fix must pass through a PLAN -> IMPLEMENT -> VERIFY cycle. By the end of the cycle, all code must be committed.
+Every new feature, feature enhancement or bug fix must pass through a PLAN -> IMPLEMENT -> VERIFY -> REVIEW cycle. By the end of the cycle, all code must be committed.
 
 Implementation and verification phases must be done by independent subagents, each using GPT Luna 6 as model. The code author must never verify their own code. 
+
+Review phase is where the code review takes place. It must also be done by an independent subagent, using GPT-6.1 Terra as model. To fetch diff, run `git fetch origin master` and `git diff origin/master HEAD`. The review subagent must not be the author of the code being reviewed.
+
