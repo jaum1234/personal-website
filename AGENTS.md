@@ -13,30 +13,10 @@ interactive terminal-style experience. Playwright tests live in `tests/`;
 - Run Playwright suite: `npm run test:docker`.
 - Run the staged pre-commit checks: `npm run check:precommit`.
 - Run the SEO audit against a running local server: `npm run audit:seo`.
-
-# Commits
-
-The `.githooks/commit-msg` hook runs `scripts/check-commit-message.js`. 
-
-Install the hooks with `npm run hooks:install`.
+- Install git hooks: `npm run hooks:install`.
 
 # Development philosophy
 
-1. Plan the work, present the plan to the user, and obtain user approval before implementation begins.
-2. Implement using test-driven development: **RED → GREEN → Refactor**. First
-   write a failing test, then make it pass, then refactor while keeping tests
-   passing.
-3. Test observable behavior rather than mirroring production code's internal
-   structure, so behavior-preserving refactors do not unnecessarily break tests.
-4. Implementation must always be performed by a **Luna 6 subagent**.
-5. If planning is delegated to a subagent, use **GPT-6.1 Terra** as that
-   subagent's model.
-6. Every implementation plan must specify one or more verification commands.
-   The implementer and an independent reviewer must each run all those commands
-   to check the implementation against the plan.
-7. After implementation, dispatch an independent reviewer subagent using
-   **GPT-6.1 Terra**. The reviewer must run all verification commands and any
-   applicable checks.
-8. After each Plan → Implement → Verify cycle, create a commit for the
-   completed changes once verification and the required independent review are
-   complete.
+Every new feature, feature enhancement or bug fix must pass through a PLAN -> IMPLEMENT -> VERIFY cycle. By the end of the cycle, all code must be committed.
+
+Implementation and verification phases must be done by independent subagents, each using GPT Luna 6 as model. The code author must never verify their own code. 
