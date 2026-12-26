@@ -53,6 +53,10 @@ const translations = {
     capstone: "TCC: Siscollab",
     capstoneCopy:
       "Aplicação web completa no formato de rede social, desenvolvida como projeto de conclusão de curso. Atuei no frontend, backend e deployment.",
+    capstoneTesting:
+      "Desenvolvi testes de integração para frontend e backend usando Docker para simular o banco de dados e serviços externos.",
+    capstoneCi:
+      "Os pipelines do GitLab CI executam testes, builds, versionamento, migrações e scripts personalizados antes da publicação ou atualização.",
     contactTitle: "Contato",
     contactCopy: "Fale comigo ou encontre meu trabalho:",
     linkedin: "LinkedIn",
@@ -113,6 +117,10 @@ const translations = {
     capstone: "Capstone: Siscollab",
     capstoneCopy:
       "A complete social-network web application built as my capstone project. I worked on frontend, backend, and deployment.",
+    capstoneTesting:
+      "I developed frontend and backend integration tests using Docker to simulate the database and external services.",
+    capstoneCi:
+      "GitLab CI pipelines run tests, builds, versioning, migrations, and custom scripts before publishing or updating the application.",
     contactTitle: "Contact",
     contactCopy: "Get in touch or find my work:",
     linkedin: "LinkedIn",

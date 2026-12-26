@@ -99,6 +99,20 @@ test("SITE-19 presents Siscollab and its supplied technologies and delivery work
   ]) {
     await expect(education).toContainText(technology);
   }
+  await expect(education).toContainText(
+    "testes de integração para frontend e backend usando Docker para simular o banco de dados e serviços externos",
+  );
+  await expect(education).toContainText(
+    "pipelines do GitLab CI executam testes, builds, versionamento, migrações e scripts personalizados antes da publicação ou atualização",
+  );
+
+  await page.getByRole("button", { name: "EN" }).click();
+  await expect(education).toContainText(
+    "frontend and backend integration tests using Docker to simulate the database and external services",
+  );
+  await expect(education).toContainText(
+    "GitLab CI pipelines run tests, builds, versioning, migrations, and custom scripts before publishing or updating the application",
+  );
 });
 
 test("SITE-11 provides the supplied LinkedIn, GitHub, GitLab, and email destinations", async ({
