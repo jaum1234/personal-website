@@ -43,3 +43,6 @@ or scope. Install the hooks with `npm run hooks:install`.
 7. After implementation, dispatch an independent reviewer subagent using
    **GPT-6.1 Terra**. The reviewer must run all verification commands and any
    applicable checks.
+8. After each Plan → Implement → Verify cycle, create a commit for the
+   completed changes once verification and the required independent review are
+   complete.
