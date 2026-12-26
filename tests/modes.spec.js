@@ -32,3 +32,26 @@ test("MODE-10 preserves the Portuguese web portfolio without JavaScript", async 
   );
   await page.close();
 });
+
+test("MODE-03 restores the chosen mode on a later visit", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: "Modo web" }).click();
+  await page.reload();
+  await expect(page.getByRole("navigation")).toBeVisible();
+  await page.getByRole("button", { name: "Modo terminal" }).click();
+  await page.reload();
+  await expect(page.getByRole("region", { name: "Terminal" })).toBeVisible();
+});
+
+test("MODE-04 switches modes when browser storage is unavailable", async ({ page }) => {
+  await page.addInitScript(() => {
+    Object.defineProperty(window, "localStorage", {
+      get() { throw new Error("Storage unavailable"); },
+    });
+  });
+  await page.goto("/");
+  await page.getByRole("button", { name: "Modo web" }).click();
+  await expect(page.getByRole("navigation")).toBeVisible();
+  await page.getByRole("button", { name: "Modo terminal" }).click();
+  await expect(page.getByRole("region", { name: "Terminal" })).toBeVisible();
+});

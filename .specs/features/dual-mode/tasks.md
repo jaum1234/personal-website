@@ -10,7 +10,7 @@
 
 - [x] **S1** Add terminal-first view, explicit mode switching, and retained web layout and fallback - MODE-01, MODE-02, MODE-05, MODE-10.
   Where: `index.html`, `styles.css`, `script.js`, `tests/`.
-- [ ] **S2** Persist the chosen mode and handle unavailable storage - MODE-03, MODE-04.
+- [x] **S2** Persist the chosen mode and handle unavailable storage - MODE-03, MODE-04.
   Where: `script.js`, `tests/`.
 - [ ] **S3** Display translated portfolio content through safe local commands and finish accessibility and responsive coverage - MODE-06, MODE-07, MODE-08, MODE-09.
   Where: `index.html`, `styles.css`, `script.js`, `tests/`.

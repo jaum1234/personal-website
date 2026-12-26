@@ -170,6 +170,11 @@ function setMode(mode, moveFocus = false) {
   webMain.hidden = terminal;
   webModeSwitch.hidden = terminal;
   if (moveFocus) {
+    try {
+      localStorage.setItem("portfolio-mode", mode);
+    } catch {
+      // The current visit still works when storage is unavailable.
+    }
     (terminal ? document.querySelector("#terminal-input") : webModeSwitch).focus();
   }
 }
@@ -177,7 +182,13 @@ function setMode(mode, moveFocus = false) {
 for (const button of document.querySelectorAll("[data-mode]")) {
   button.addEventListener("click", () => setMode(button.dataset.mode, true));
 }
-setMode("terminal");
+let initialMode = "terminal";
+try {
+  if (localStorage.getItem("portfolio-mode") === "web") initialMode = "web";
+} catch {
+  // Start in terminal mode when storage is unavailable.
+}
+setMode(initialMode);
 
 const commandInput = document.querySelector("#command-input");
 const commandOutput = document.querySelector("#command-output");
