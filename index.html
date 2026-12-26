@@ -205,11 +205,15 @@
         <h1>João Vítor de Souza Coura</h1>
         <p data-i18n="role">Desenvolvedor Backend</p>
         <p data-i18n="commandInitial">Digite help para ver os comandos disponíveis.</p>
-        <label for="terminal-input" data-i18n="commandLabel">Comando</label>
-        <div class="terminal-prompt">
-          <span aria-hidden="true">joão@portfolio:~$</span>
-          <input id="terminal-input" type="text" autocomplete="off" spellcheck="false" />
-        </div>
+        <div id="terminal-transcript" aria-live="polite"></div>
+        <form id="terminal-form">
+          <label for="terminal-input" data-i18n="commandLabel">Comando</label>
+          <div class="terminal-prompt">
+            <span aria-hidden="true">joão@portfolio:~$</span>
+            <input id="terminal-input" type="text" autocomplete="off" spellcheck="false" />
+            <button type="submit" data-i18n="runCommand">Executar</button>
+          </div>
+        </form>
       </div>
     </section>
   </body>

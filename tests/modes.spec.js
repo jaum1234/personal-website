@@ -55,3 +55,76 @@ test("MODE-04 switches modes when browser storage is unavailable", async ({ page
   await page.getByRole("button", { name: "Modo terminal" }).click();
   await expect(page.getByRole("region", { name: "Terminal" })).toBeVisible();
 });
+
+test("MODE-06 lists the supported commands when help is submitted", async ({ page }) => {
+  await page.goto("/");
+  await page.getByLabel("Terminal").getByRole("textbox", { name: "Comando" }).fill("help");
+  await page.keyboard.press("Enter");
+  await expect(page.locator("#terminal-transcript")).toContainText(
+    "help, about, skills, experience, education, contact",
+  );
+});
+
+test("MODE-07 displays each translated profile section and working contact links", async ({ page }) => {
+  await page.goto("/");
+  const terminal = page.getByLabel("Terminal");
+  const input = terminal.getByRole("textbox", { name: "Comando" });
+  const transcript = page.locator("#terminal-transcript");
+  for (const [command, detail] of [
+    ["about", "Sou João"],
+    ["skills", "Laravel"],
+    ["experience", "Oliveira Trust"],
+    ["education", "Siscollab"],
+    ["contact", "joaovitorsouzacoura@gmail.com"],
+  ]) {
+    await input.fill(command);
+    await input.press("Enter");
+    await expect(transcript).toContainText(detail);
+  }
+  await expect(transcript.getByRole("link", { name: "GitHub" })).toHaveAttribute(
+    "href", "https://github.com/jaum1234",
+  );
+  await terminal.getByRole("button", { name: "EN" }).click();
+  await expect(transcript).toContainText("I'm João");
+  await expect(transcript).toContainText("Bachelor's degree in Information Systems");
+});
+
+test("MODE-08 rejects unknown input locally without execution or requests", async ({ page }) => {
+  await page.goto("/");
+  let requests = 0;
+  page.on("request", () => { requests += 1; });
+  const input = page.getByLabel("Terminal").getByRole("textbox", { name: "Comando" });
+  await input.fill("about; alert('unsafe')");
+  await input.press("Enter");
+  await expect(page.locator("#terminal-transcript")).toContainText("Comando não reconhecido");
+  expect(requests).toBe(0);
+  await expect(page).toHaveURL(/\/$/);
+});
+
+test("MODE-09 supports both languages, keyboard focus, motion preference, and responsive widths", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  const terminal = page.getByLabel("Terminal");
+  const webButton = terminal.getByRole("button", { name: "Modo web" });
+  await webButton.focus();
+  await expect(webButton).toHaveCSS("outline-style", "solid");
+  await page.keyboard.press("Enter");
+  await expect(page.getByRole("button", { name: "Modo terminal" })).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(terminal.getByRole("textbox", { name: "Comando" })).toBeFocused();
+  await terminal.getByRole("button", { name: "EN" }).click();
+  await expect(page.locator("html")).toHaveAttribute("lang", "en");
+  await expect(terminal.getByRole("textbox", { name: "Command" })).toBeVisible();
+  await terminal.getByRole("button", { name: "PT" }).click();
+  await expect(page.locator("html")).toHaveAttribute("lang", "pt-BR");
+  for (const width of [320, 768, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    for (const mode of ["terminal", "web"]) {
+      if (mode === "web") await terminal.getByRole("button", { name: "Modo web" }).click();
+      const dimensions = await page.evaluate(() => [document.documentElement.scrollWidth, innerWidth]);
+      expect(dimensions[0], `${mode} at ${width}px`).toBeLessThanOrEqual(dimensions[1]);
+      await expect(page.locator("html")).toHaveCSS("scroll-behavior", "auto");
+    }
+    await page.getByRole("button", { name: "Modo terminal" }).click();
+  }
+});

@@ -152,6 +152,7 @@ function setLanguage(language) {
   for (const button of document.querySelectorAll("[data-language]")) {
     button.setAttribute("aria-pressed", String(button.dataset.language === language));
   }
+  renderTerminalTranscript();
 }
 
 for (const button of document.querySelectorAll("[data-language]")) {
@@ -199,6 +200,50 @@ const commandSections = new Map([
   ["education", "formacao"],
   ["contact", "contato"],
 ]);
+
+const terminalTranscript = document.querySelector("#terminal-transcript");
+const terminalInput = document.querySelector("#terminal-input");
+const terminalEntries = [];
+
+function renderTerminalTranscript() {
+  const language = document.documentElement.lang === "pt-BR" ? "pt" : "en";
+  terminalTranscript.replaceChildren();
+  for (const command of terminalEntries) {
+    const entry = document.createElement("div");
+    entry.className = "terminal-entry";
+    const prompt = document.createElement("p");
+    prompt.className = "terminal-entry-command";
+    prompt.textContent = `joão@portfolio:~$ ${command}`;
+    entry.append(prompt);
+    const sectionId = commandSections.get(command);
+    if (sectionId) {
+      const section = document.getElementById(sectionId).cloneNode(true);
+      section.removeAttribute("id");
+      for (const node of section.querySelectorAll("[id]")) node.removeAttribute("id");
+      for (const node of section.querySelectorAll("[data-i18n], [data-i18n-aria]")) {
+        node.removeAttribute("data-i18n");
+        node.removeAttribute("data-i18n-aria");
+      }
+      entry.append(section);
+    } else {
+      const response = document.createElement("p");
+      response.textContent = command === "help"
+        ? translations[language].commandHelp
+        : translations[language].commandUnknown;
+      entry.append(response);
+    }
+    terminalTranscript.append(entry);
+  }
+}
+
+document.querySelector("#terminal-form").addEventListener("submit", (event) => {
+  event.preventDefault();
+  const command = terminalInput.value.trim().toLowerCase();
+  if (!command) return;
+  terminalEntries.push(command);
+  terminalInput.value = "";
+  renderTerminalTranscript();
+});
 
 function runCommand() {
   const command = commandInput.value.trim().toLowerCase();

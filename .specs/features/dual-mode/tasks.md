@@ -12,7 +12,7 @@
   Where: `index.html`, `styles.css`, `script.js`, `tests/`.
 - [x] **S2** Persist the chosen mode and handle unavailable storage - MODE-03, MODE-04.
   Where: `script.js`, `tests/`.
-- [ ] **S3** Display translated portfolio content through safe local commands and finish accessibility and responsive coverage - MODE-06, MODE-07, MODE-08, MODE-09.
+- [x] **S3** Display translated portfolio content through safe local commands and finish accessibility and responsive coverage - MODE-06, MODE-07, MODE-08, MODE-09.
   Where: `index.html`, `styles.css`, `script.js`, `tests/`.
 
 ## Checks
@@ -24,4 +24,4 @@ Proof: browser walk recorded in Handoff.
 
 **Settled mid-build:** none.
 **Dispatched:** none.
-**Walked:** not yet.
+**Walked:** Playwright Chromium opened `/` in terminal mode, submitted help and each profile command, followed the mode controls by keyboard, switched PT to EN and back, checked the contact link, and navigated the web experience section. Both modes were exercised at 320, 768, and 1440 CSS pixels; the no-JavaScript web view was checked separately.
