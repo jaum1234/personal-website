@@ -132,3 +132,53 @@ h2 {
 .content-section > p:last-child {
   color: var(--muted);
 }
+
+.content-section > p,
+.experience-entry li {
+  max-width: 760px;
+  color: var(--muted);
+  line-height: 1.75;
+}
+
+.experience-entry {
+  padding: 20px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.entry-heading h3,
+.project-title {
+  margin: 0;
+  color: #e8e7e1;
+  font-size: 1.12rem;
+}
+
+.entry-heading p {
+  margin: 7px 0 12px;
+  color: var(--accent);
+  font-size: 0.9rem;
+}
+
+.entry-heading p span {
+  color: var(--muted);
+}
+
+.experience-entry ul {
+  padding-left: 20px;
+}
+
+.tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  padding: 0;
+  list-style: none;
+}
+
+.tag-list li {
+  padding: 6px 10px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  color: var(--muted);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.78rem;
+}
