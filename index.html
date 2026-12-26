@@ -9,41 +9,50 @@
     />
     <title>João Vítor de Souza Coura | Desenvolvedor Backend</title>
     <link rel="stylesheet" href="/styles.css" />
+    <script src="/script.js" defer></script>
   </head>
   <body>
     <header class="site-header">
       <a class="brand" href="#inicio">joão@portfolio:~$</a>
-      <nav aria-label="Navegação principal">
-        <a href="#sobre">Sobre</a>
-        <a href="#habilidades">Habilidades</a>
-        <a href="#experiencia">Experiência</a>
-        <a href="#formacao">Formação</a>
-        <a href="#contato">Contato</a>
+      <nav aria-label="Navegação principal" data-i18n-aria="navLabel">
+        <a href="#sobre" data-i18n="navAbout">Sobre</a>
+        <a href="#habilidades" data-i18n="navSkills">Habilidades</a>
+        <a href="#experiencia" data-i18n="navExperience">Experiência</a>
+        <a href="#formacao" data-i18n="navEducation">Formação</a>
+        <a href="#contato" data-i18n="navContact">Contato</a>
       </nav>
+      <div class="language-switch" role="group" aria-label="Idioma / Language">
+        <button type="button" data-language="pt" aria-pressed="true">PT</button>
+        <button type="button" data-language="en" aria-pressed="false">EN</button>
+      </div>
     </header>
     <main>
       <section class="intro" id="inicio" aria-labelledby="intro-title">
-        <p class="eyebrow">PORTFÓLIO PESSOAL <span>•</span> 2026</p>
+        <p class="eyebrow"><span data-i18n="portfolioLabel">PORTFÓLIO PESSOAL</span> <span>•</span> 2026</p>
         <h1 id="intro-title">João Vítor de Souza Coura</h1>
-        <p class="role">Desenvolvedor Backend</p>
-        <p class="intro-copy">
+        <p class="role" data-i18n="role">Desenvolvedor Backend</p>
+        <p class="intro-copy" data-i18n="introCopy">
           Construindo sistemas confiáveis, uma solução de cada vez.
         </p>
-        <a class="primary-link" href="#sobre">Conheça meu trabalho <span aria-hidden="true">↓</span></a>
+        <a class="primary-link" href="#sobre"><span data-i18n="introLink">Conheça meu trabalho</span> <span aria-hidden="true">↓</span></a>
+        <p class="command-guidance" data-i18n="commandGuidance">
+          Dica: digite <code>help</code> no terminal interativo para ver os comandos disponíveis.
+        </p>
       </section>
       <section class="content-section" id="sobre">
-        <p class="section-index">01 / PERFIL</p>
-        <h2>Sobre</h2>
-        <p>
+        <p class="section-index" data-i18n="profileIndex">01 / PERFIL</p>
+        <h2 data-i18n="aboutTitle">Sobre</h2>
+        <p data-i18n="aboutCopy">
           Sou João, desenvolvedor backend com experiência na construção e evolução de sistemas.
           Trabalho com APIs, processamento de tarefas e ferramentas que ajudam equipes a entregar
           software com confiança.
         </p>
       </section>
       <section class="content-section" id="habilidades">
-        <p class="section-index">02 / STACK</p>
-        <h2>Habilidades</h2>
-        <ul class="tag-list" aria-label="Tecnologias e áreas de atuação">
+        <p class="section-index" data-i18n="stackIndex">02 / STACK</p>
+        <h2 data-i18n="skillsTitle">Habilidades</h2>
+        <p data-i18n="skillsCopy">Tecnologias e áreas de atuação</p>
+        <ul class="tag-list" aria-label="Tecnologias e áreas de atuação" data-i18n-aria="skillsCopy">
           <li>PHP</li>
           <li>Laravel</li>
           <li>Node.js</li>
@@ -56,62 +65,62 @@
         </ul>
       </section>
       <section class="content-section" id="experiencia">
-        <p class="section-index">03 / TRAJETÓRIA</p>
-        <h2>Experiência</h2>
+        <p class="section-index" data-i18n="trajectoryIndex">03 / TRAJETÓRIA</p>
+        <h2 data-i18n="experienceTitle">Experiência</h2>
         <article class="experience-entry">
           <div class="entry-heading">
             <h3>Oliveira Trust</h3>
-            <p>Desenvolvedor Backend Júnior <span>·</span> out. de 2025 – atual</p>
+            <p><span data-i18n="backendJunior">Desenvolvedor Backend Júnior</span> <span>·</span> <span data-i18n="currentDate">out. de 2025 – atual</span></p>
           </div>
           <ul>
-            <li>
+            <li data-i18n="trustQueue">
               Reorganizei o processamento de cerca de 400 tarefas enfileiradas: 34 filas passaram
               a 3 filas prioritárias e 1 fila FIFO.
             </li>
-            <li>Desenvolvi o processamento de documentos para mais de 300 fundos.</li>
-            <li>
+            <li data-i18n="trustDocuments">Desenvolvi o processamento de documentos para mais de 300 fundos.</li>
+            <li data-i18n="trustMigration">
               Atuei na migração de Lumen para Laravel 13 com PHP 8.5 e na criação de testes de
               contrato para APIs.
             </li>
-            <li>Adoto desenvolvimento orientado a especificações com apoio de IA.</li>
+            <li data-i18n="trustSdd">Adoto desenvolvimento orientado a especificações com apoio de IA.</li>
           </ul>
         </article>
         <article class="experience-entry">
           <div class="entry-heading">
             <h3>STUDIO VS</h3>
-            <p>Desenvolvedor Júnior <span>·</span> jun. de 2025 – set. de 2025</p>
+            <p><span data-i18n="junior">Desenvolvedor Júnior</span> <span>·</span> <span data-i18n="juniorDate">jun. de 2025 – set. de 2025</span></p>
           </div>
-          <p>Continuei minha trajetória na empresa como desenvolvedor júnior.</p>
+          <p data-i18n="juniorCopy">Continuei minha trajetória na empresa como desenvolvedor júnior.</p>
         </article>
         <article class="experience-entry">
           <div class="entry-heading">
             <h3>STUDIO VS</h3>
-            <p>Desenvolvedor Trainee <span>·</span> dez. de 2023 – mai. de 2025</p>
+            <p><span data-i18n="trainee">Desenvolvedor Trainee</span> <span>·</span> <span data-i18n="traineeDate">dez. de 2023 – mai. de 2025</span></p>
           </div>
           <ul>
-            <li>Criei relatórios SQL que ficaram 10 vezes mais rápidos.</li>
-            <li>Reduzi em cerca de 99% o tempo de configuração de ambientes.</li>
-            <li>Trabalhei com integração à API do Salesforce.</li>
+            <li data-i18n="sqlReports">Criei relatórios SQL que ficaram 10 vezes mais rápidos.</li>
+            <li data-i18n="setupTime">Reduzi em cerca de 99% o tempo de configuração de ambientes.</li>
+            <li data-i18n="salesforce">Trabalhei com integração à API do Salesforce.</li>
           </ul>
         </article>
         <article class="experience-entry">
           <div class="entry-heading">
             <h3>STUDIO VS</h3>
-            <p>Estagiário <span>·</span> fev. de 2023 – nov. de 2023</p>
+            <p><span data-i18n="intern">Estagiário</span> <span>·</span> <span data-i18n="internDate">fev. de 2023 – nov. de 2023</span></p>
           </div>
-          <p>Iniciei minha experiência profissional na STUDIO VS como estagiário.</p>
+          <p data-i18n="internCopy">Iniciei minha experiência profissional na STUDIO VS como estagiário.</p>
         </article>
       </section>
       <section class="content-section" id="formacao">
-        <p class="section-index">04 / ESTUDOS</p>
-        <h2>Formação</h2>
+        <p class="section-index" data-i18n="studiesIndex">04 / ESTUDOS</p>
+        <h2 data-i18n="educationTitle">Formação</h2>
         <article class="experience-entry">
           <div class="entry-heading">
             <h3>Universidade Federal do Estado do Rio de Janeiro (UNIRIO)</h3>
-            <p>Bacharelado em Sistemas de Informação <span>·</span> jun. de 2021 – ago. de 2026</p>
+            <p><span data-i18n="degree">Bacharelado em Sistemas de Informação</span> <span>·</span> <span data-i18n="degreeDate">jun. de 2021 – ago. de 2026</span></p>
           </div>
-          <h3 class="project-title">TCC: Siscollab</h3>
-          <p>
+          <h3 class="project-title" data-i18n="capstone">TCC: Siscollab</h3>
+          <p data-i18n="capstoneCopy">
             Aplicação web completa no formato de rede social, desenvolvida como projeto de
             conclusão de curso. Atuei no frontend, backend e deployment.
           </p>
@@ -130,9 +139,9 @@
         </article>
       </section>
       <section class="content-section" id="contato">
-        <p class="section-index">05 / CONEXÕES</p>
-        <h2>Contato</h2>
-        <p>Fale comigo ou encontre meu trabalho:</p>
+        <p class="section-index" data-i18n="connectionsIndex">05 / CONEXÕES</p>
+        <h2 data-i18n="contactTitle">Contato</h2>
+        <p data-i18n="contactCopy">Fale comigo ou encontre meu trabalho:</p>
         <ul class="contact-list">
           <li>
             <a href="mailto:joaovitorsouzacoura@gmail.com">joaovitorsouzacoura@gmail.com</a>
@@ -142,14 +151,14 @@
               href="https://www.linkedin.com/in/jo%C3%A3o-v%C3%ADtor-de-souza-coura-b435381a9/"
               target="_blank"
               rel="noreferrer"
-              >LinkedIn</a
+              ><span data-i18n="linkedin">LinkedIn</span></a
             >
           </li>
           <li>
-            <a href="https://github.com/jaum1234" target="_blank" rel="noreferrer">GitHub</a>
+            <a href="https://github.com/jaum1234" target="_blank" rel="noreferrer"><span data-i18n="github">GitHub</span></a>
           </li>
           <li>
-            <a href="https://gitlab.com/jaum1234" target="_blank" rel="noreferrer">GitLab</a>
+            <a href="https://gitlab.com/jaum1234" target="_blank" rel="noreferrer"><span data-i18n="gitlab">GitLab</span></a>
           </li>
         </ul>
       </section>

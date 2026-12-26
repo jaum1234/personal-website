@@ -1,0 +1,135 @@
+const translations = {
+  pt: {
+    portfolioLabel: "PORTFÓLIO PESSOAL",
+    profileIndex: "01 / PERFIL",
+    stackIndex: "02 / STACK",
+    trajectoryIndex: "03 / TRAJETÓRIA",
+    studiesIndex: "04 / ESTUDOS",
+    connectionsIndex: "05 / CONEXÕES",
+    navLabel: "Navegação principal",
+    navAbout: "Sobre",
+    navSkills: "Habilidades",
+    navExperience: "Experiência",
+    navEducation: "Formação",
+    navContact: "Contato",
+    role: "Desenvolvedor Backend",
+    introCopy: "Construindo sistemas confiáveis, uma solução de cada vez.",
+    introLink: "Conheça meu trabalho",
+    commandGuidance: "Dica: digite help no terminal interativo para ver os comandos disponíveis.",
+    aboutTitle: "Sobre",
+    aboutCopy:
+      "Sou João, desenvolvedor backend com experiência na construção e evolução de sistemas. Trabalho com APIs, processamento de tarefas e ferramentas que ajudam equipes a entregar software com confiança.",
+    skillsTitle: "Habilidades",
+    skillsCopy: "Tecnologias e áreas de atuação",
+    experienceTitle: "Experiência",
+    backendJunior: "Desenvolvedor Backend Júnior",
+    currentDate: "out. de 2025 – atual",
+    trustQueue:
+      "Reorganizei o processamento de cerca de 400 tarefas enfileiradas: 34 filas passaram a 3 filas prioritárias e 1 fila FIFO.",
+    trustDocuments: "Desenvolvi o processamento de documentos para mais de 300 fundos.",
+    trustMigration:
+      "Atuei na migração de Lumen para Laravel 13 com PHP 8.5 e na criação de testes de contrato para APIs.",
+    trustSdd: "Adoto desenvolvimento orientado a especificações com apoio de IA.",
+    junior: "Desenvolvedor Júnior",
+    juniorDate: "jun. de 2025 – set. de 2025",
+    juniorCopy: "Continuei minha trajetória na empresa como desenvolvedor júnior.",
+    trainee: "Desenvolvedor Trainee",
+    traineeDate: "dez. de 2023 – mai. de 2025",
+    sqlReports: "Criei relatórios SQL que ficaram 10 vezes mais rápidos.",
+    setupTime: "Reduzi em cerca de 99% o tempo de configuração de ambientes.",
+    salesforce: "Trabalhei com integração à API do Salesforce.",
+    intern: "Estagiário",
+    internDate: "fev. de 2023 – nov. de 2023",
+    internCopy: "Iniciei minha experiência profissional na STUDIO VS como estagiário.",
+    educationTitle: "Formação",
+    degree: "Bacharelado em Sistemas de Informação",
+    degreeDate: "jun. de 2021 – ago. de 2026",
+    capstone: "TCC: Siscollab",
+    capstoneCopy:
+      "Aplicação web completa no formato de rede social, desenvolvida como projeto de conclusão de curso. Atuei no frontend, backend e deployment.",
+    contactTitle: "Contato",
+    contactCopy: "Fale comigo ou encontre meu trabalho:",
+    linkedin: "LinkedIn",
+    github: "GitHub",
+    gitlab: "GitLab",
+  },
+  en: {
+    portfolioLabel: "PERSONAL PORTFOLIO",
+    profileIndex: "01 / PROFILE",
+    stackIndex: "02 / STACK",
+    trajectoryIndex: "03 / EXPERIENCE",
+    studiesIndex: "04 / EDUCATION",
+    connectionsIndex: "05 / CONTACT",
+    navLabel: "Main navigation",
+    navAbout: "About",
+    navSkills: "Skills",
+    navExperience: "Experience",
+    navEducation: "Education",
+    navContact: "Contact",
+    role: "Backend Developer",
+    introCopy: "Building reliable systems, one solution at a time.",
+    introLink: "Explore my work",
+    commandGuidance: "Tip: type help in the interactive terminal to see available commands.",
+    aboutTitle: "About",
+    aboutCopy:
+      "I'm João, a backend developer experienced in building and evolving systems. I work with APIs, job processing, and tools that help teams deliver software with confidence.",
+    skillsTitle: "Skills",
+    skillsCopy: "Technologies and areas of practice",
+    experienceTitle: "Experience",
+    backendJunior: "Junior Backend Developer",
+    currentDate: "Oct 2025 – present",
+    trustQueue:
+      "Reorganized processing for about 400 queued jobs: 34 queues became 3 priority queues and 1 FIFO queue.",
+    trustDocuments: "Developed document processing for more than 300 funds.",
+    trustMigration:
+      "Worked on the migration from Lumen to Laravel 13 with PHP 8.5 and on API contract tests.",
+    trustSdd: "Use AI-assisted, specification-driven development.",
+    junior: "Junior Developer",
+    juniorDate: "Jun 2025 – Sep 2025",
+    juniorCopy: "Continued my journey at the company as a junior developer.",
+    trainee: "Developer Trainee",
+    traineeDate: "Dec 2023 – May 2025",
+    sqlReports: "Created SQL reports that ran 10 times faster.",
+    setupTime: "Reduced environment setup time by about 99%.",
+    salesforce: "Worked with the Salesforce API integration.",
+    intern: "Intern",
+    internDate: "Feb 2023 – Nov 2023",
+    internCopy: "Started my professional experience at STUDIO VS as an intern.",
+    educationTitle: "Education",
+    degree: "Bachelor's degree in Information Systems",
+    degreeDate: "Jun 2021 – Aug 2026",
+    capstone: "Capstone: Siscollab",
+    capstoneCopy:
+      "A complete social-network web application built as my capstone project. I worked on frontend, backend, and deployment.",
+    contactTitle: "Contact",
+    contactCopy: "Get in touch or find my work:",
+    linkedin: "LinkedIn",
+    github: "GitHub",
+    gitlab: "GitLab",
+  },
+};
+
+function setLanguage(language) {
+  const copy = translations[language];
+  document.documentElement.lang = language === "pt" ? "pt-BR" : "en";
+
+  for (const element of document.querySelectorAll("[data-i18n]")) {
+    element.textContent = copy[element.dataset.i18n];
+  }
+  for (const element of document.querySelectorAll("[data-i18n-aria]")) {
+    element.setAttribute("aria-label", copy[element.dataset.i18nAria]);
+  }
+
+  document.title =
+    language === "pt"
+      ? "João Vítor de Souza Coura | Desenvolvedor Backend"
+      : "João Vítor de Souza Coura | Backend Developer";
+
+  for (const button of document.querySelectorAll("[data-language]")) {
+    button.setAttribute("aria-pressed", String(button.dataset.language === language));
+  }
+}
+
+for (const button of document.querySelectorAll("[data-language]")) {
+  button.addEventListener("click", () => setLanguage(button.dataset.language));
+}

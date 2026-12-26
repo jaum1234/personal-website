@@ -18,7 +18,8 @@ html {
   scroll-behavior: smooth;
 }
 
-a:focus-visible {
+a:focus-visible,
+button:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 4px;
 }
@@ -60,6 +61,27 @@ nav a {
 
 nav a:hover,
 .primary-link:hover {
+  color: var(--accent);
+}
+
+.language-switch {
+  display: flex;
+  gap: 5px;
+}
+
+.language-switch button {
+  padding: 6px 8px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  color: var(--muted);
+  background: transparent;
+  font: inherit;
+  font-size: 0.75rem;
+  cursor: pointer;
+}
+
+.language-switch button[aria-pressed="true"] {
+  border-color: var(--accent);
   color: var(--accent);
 }
 
@@ -200,6 +222,32 @@ h2 {
   color: var(--accent);
   text-decoration-color: var(--line);
   text-underline-offset: 4px;
+}
+
+.command-guidance {
+  margin-top: 26px;
+  color: var(--muted);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.8rem;
+}
+
+@media (max-width: 700px) {
+  .site-header {
+    padding: 14px 20px;
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+
+  nav {
+    order: 3;
+    width: 100%;
+    justify-content: flex-start;
+    gap: 10px 16px;
+  }
+
+  nav a {
+    font-size: 0.78rem;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

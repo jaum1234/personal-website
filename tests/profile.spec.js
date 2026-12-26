@@ -173,3 +173,44 @@ test("SITE-08 disables nonessential smooth scrolling for reduced-motion visitors
   await page.goto("/");
   await expect(page.locator("html")).toHaveCSS("scroll-behavior", "auto");
 });
+
+test("SITE-10 switches profile content, guidance, and contact labels between English and Portuguese", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: "EN" }).click();
+  await expect(page.locator("html")).toHaveAttribute("lang", "en");
+  for (const section of ["About", "Skills", "Experience", "Education", "Contact"]) {
+    await expect(page.getByRole("navigation").getByRole("link", { name: section })).toBeVisible();
+  }
+  await expect(page.locator("#sobre")).toContainText("I'm João, a backend developer");
+  await expect(page.locator("#experiencia")).toContainText("Junior Backend Developer");
+  await expect(page.locator("#formacao")).toContainText("Bachelor's degree in Information Systems");
+  await expect(page.locator(".command-guidance")).toContainText("type help");
+  await expect(page.locator("#contato")).toContainText("Get in touch or find my work");
+  await expect(page.getByRole("button", { name: "EN" })).toHaveAttribute("aria-pressed", "true");
+
+  await page.getByRole("button", { name: "PT" }).click();
+  await expect(page.locator("html")).toHaveAttribute("lang", "pt-BR");
+  await expect(page.locator("#sobre")).toContainText("Sou João, desenvolvedor backend");
+  await expect(page.locator(".command-guidance")).toContainText("digite help");
+  await expect(page.getByRole("button", { name: "PT" })).toHaveAttribute("aria-pressed", "true");
+});
+
+test("SITE-06 lets visitors switch languages with keyboard focus and visible focus", async ({
+  page,
+}) => {
+  await page.goto("/");
+  for (let tab = 0; tab < 7; tab += 1) {
+    await page.keyboard.press("Tab");
+  }
+  const portugueseButton = page.getByRole("button", { name: "PT" });
+  await expect(portugueseButton).toBeFocused();
+  await expect(portugueseButton).toHaveCSS("outline-style", "solid");
+  await page.keyboard.press("Tab");
+  const englishButton = page.getByRole("button", { name: "EN" });
+  await expect(englishButton).toBeFocused();
+  await expect(englishButton).toHaveCSS("outline-style", "solid");
+  await page.keyboard.press("Enter");
+  await expect(page.locator("html")).toHaveAttribute("lang", "en");
+});
