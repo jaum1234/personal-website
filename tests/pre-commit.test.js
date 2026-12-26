@@ -16,7 +16,14 @@ function setup(files) {
   fs.mkdirSync(dir);
   fs.mkdirSync(bin);
   const log = path.join(root, 'commands.log');
-  fs.writeFileSync(path.join(bin, 'npm'), `#!/bin/sh\necho "npm $*" >> "${log}"\n`);
+  fs.writeFileSync(path.join(bin, 'npm'), `#!/bin/sh
+echo "npm $*" >> "${log}"
+if [ -f site.txt ]; then
+  printf 'snapshot=' >> "${log}"
+  tr '\\n' ' ' < site.txt >> "${log}"
+  printf '\\n' >> "${log}"
+fi
+`);
   fs.writeFileSync(path.join(bin, 'docker'), `#!/bin/sh\necho "docker $*" >> "${log}"\n`);
   fs.chmodSync(path.join(bin, 'npm'), 0o755);
   fs.chmodSync(path.join(bin, 'docker'), 0o755);
@@ -56,9 +63,7 @@ test('mixed staged changes still run Playwright and Lighthouse commands', () => 
     const result = run(repo);
     assert.equal(result.status, 0, result.stderr);
     const log = fs.readFileSync(repo.log, 'utf8');
-    assert.match(log, /npm ci/);
-    assert.match(log, /npm run test:docker/);
-    assert.match(log, /docker run/);
+    assert.match(log, /npm run check:pipeline/);
   } finally {
     fs.rmSync(repo.root, { recursive: true, force: true });
   }
@@ -82,8 +87,7 @@ test('a staged rename from another filename to AGENTS.md still runs heavyweight 
     const result = run(repo);
     assert.equal(result.status, 0, result.stderr);
     const log = fs.readFileSync(repo.log, 'utf8');
-    assert.match(log, /npm ci/);
-    assert.match(log, /docker run/);
+    assert.match(log, /npm run check:pipeline/);
   } finally {
     fs.rmSync(repo.root, { recursive: true, force: true });
   }
@@ -97,6 +101,21 @@ test('only staged paths determine whether heavyweight checks are skipped', () =>
     assert.equal(result.status, 0, result.stderr);
     assert.match(result.stdout, /only AGENTS\.md files changed/i);
     assert.equal(fs.existsSync(repo.log), false);
+  } finally {
+    fs.rmSync(repo.root, { recursive: true, force: true });
+  }
+});
+
+test('pre-commit checks staged file contents, not unstaged working-tree edits', () => {
+  const repo = setup({ 'site.txt': 'staged contents\n' });
+  try {
+    fs.writeFileSync(path.join(repo.dir, 'site.txt'), 'unstaged contents\n');
+    const result = run(repo);
+    assert.equal(result.status, 0, result.stderr);
+    const log = fs.readFileSync(repo.log, 'utf8');
+    assert.match(log, /npm run check:pipeline/);
+    assert.match(log, /snapshot=staged contents/);
+    assert.doesNotMatch(log, /unstaged contents/);
   } finally {
     fs.rmSync(repo.root, { recursive: true, force: true });
   }
