@@ -1,0 +1,27 @@
+# Personal Website Tasks
+
+**Approved**: 2026-12-26 - user: "ok, approved."
+**Status**: Approved.
+
+The first slice installs the matching Playwright package and creates the tests. The container command was verified with a temporary browser test; it cannot run project tests until those files exist. The image is pinned to the package version. The repository currently has no build, lint, or test commands.
+
+**Slice gate**: `docker run --rm --init --ipc=host -v "$(pwd):/work" -w /work mcr.microsoft.com/playwright:v1.66.1-noble ./node_modules/.bin/playwright test --reporter=list`
+**Run all**: `docker run --rm --init --ipc=host -v "$(pwd):/work" -w /work mcr.microsoft.com/playwright:v1.66.1-noble ./node_modules/.bin/playwright test --reporter=list`
+**Build**: `docker run --rm --init --ipc=host -v "$(pwd):/work" -w /work mcr.microsoft.com/playwright:v1.66.1-noble ./node_modules/.bin/playwright test --reporter=list`
+
+## Slices
+
+- [x] **S1** Show a usable Portuguese profile and section navigation - SITE-01, SITE-04, SITE-05, SITE-09
+- [ ] **S2** Present biography, experience, education and Siscollab - SITE-02, SITE-03, SITE-18, SITE-19
+- [ ] **S3** Provide contact links and the no-JavaScript fallback - SITE-11, SITE-17
+- [ ] **S4** Support accessible interaction and responsive presentation - SITE-06, SITE-07, SITE-08
+- [ ] **S5** Switch between Portuguese and English - SITE-10
+- [ ] **S6** Provide the local command prompt - SITE-12, SITE-13, SITE-14, SITE-15, SITE-16
+
+Each slice includes its own requirement-named tests and a local commit. The first slice also establishes the test infrastructure, verifies the project command, updates the Build line to run the full suite, and proves the thin end-to-end path.
+
+## Handoff
+
+**Settled mid-build:** none.
+**Dispatched:** none.
+**Walked:** none.

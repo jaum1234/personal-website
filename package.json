@@ -1,0 +1,11 @@
+{
+  "name": "joao-coura-personal-website",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "test": "playwright test --reporter=list"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.1"
+  }
+}
