@@ -6,6 +6,33 @@ test("MODE-01 opens terminal mode for a first visit", async ({ page }) => {
   await expect(page.getByRole("navigation")).toBeHidden();
 });
 
+test("terminal top bar stays visible while scrolling command output", async ({ page }) => {
+  await page.goto("/");
+  const terminal = page.getByLabel("Terminal");
+  await terminal.getByRole("textbox", { name: "Comando" }).fill("experience");
+  await page.keyboard.press("Enter");
+  await expect(page.locator("#terminal-transcript")).toContainText("Oliveira Trust");
+  await page.evaluate(() => window.scrollTo(0, 500));
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(0);
+  await expect.poll(async () => (await page.locator(".terminal-topbar").boundingBox()).y).toBe(0);
+  await expect(terminal.getByRole("button", { name: "Modo web" })).toBeInViewport();
+});
+
+test("terminal prompt stays in place beside scrolling output on wide screens", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/");
+  const terminal = page.getByLabel("Terminal");
+  await terminal.getByRole("textbox", { name: "Comando" }).fill("experience");
+  await page.keyboard.press("Enter");
+  await expect(page.locator("#terminal-transcript")).toContainText("Oliveira Trust");
+  await page.evaluate(() => window.scrollTo(0, 400));
+  const shell = page.locator(".terminal-shell");
+  const firstPosition = (await shell.boundingBox()).y;
+  await page.evaluate(() => window.scrollTo(0, 600));
+  await expect.poll(async () => (await shell.boundingBox()).y).toBe(firstPosition);
+  await expect(terminal.getByRole("textbox", { name: "Comando" })).toBeInViewport();
+});
+
 test("MODE-02 switches explicitly between terminal and web modes", async ({ page }) => {
   await page.goto("/");
   await page.getByRole("button", { name: "Modo web" }).click();
@@ -17,6 +44,8 @@ test("MODE-02 switches explicitly between terminal and web modes", async ({ page
 test("MODE-05 retains web layout and section navigation", async ({ page }) => {
   await page.goto("/");
   await page.getByRole("button", { name: "Modo web" }).click();
+  await expect(page.locator(".command-guidance")).toBeHidden();
+  await expect(page.locator("#command-form")).toBeHidden();
   await page.getByRole("navigation").getByRole("link", { name: "Experiência" }).click();
   await expect(page.locator("#experiencia")).toBeInViewport();
   await expect(page).toHaveURL(/#experiencia$/);

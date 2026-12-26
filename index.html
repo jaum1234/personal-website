@@ -21,9 +21,12 @@
         <a href="#formacao" data-i18n="navEducation">Formação</a>
         <a href="#contato" data-i18n="navContact">Contato</a>
       </nav>
-      <div class="language-switch" role="group" aria-label="Idioma / Language">
-        <button type="button" data-language="pt" aria-pressed="true">PT</button>
-        <button type="button" data-language="en" aria-pressed="false">EN</button>
+      <div class="terminal-controls">
+        <div class="language-switch" role="group" aria-label="Idioma / Language">
+          <button type="button" data-language="pt" aria-pressed="true">PT</button>
+          <button type="button" data-language="en" aria-pressed="false">EN</button>
+        </div>
+        <button class="mode-switch web-mode-switch" type="button" data-mode="terminal" data-i18n="terminalMode" hidden>Modo terminal</button>
       </div>
     </header>
     <main>
@@ -161,7 +164,7 @@
           </li>
           <li>
             <a
-              href="https://www.linkedin.com/in/jo%C3%A3o-v%C3%ADtor-de-souza-coura-b435381a9/"
+              href="https://www.linkedin.com/in/joao-v%C3%ADtor-de-souza-coura-b435381a9/"
               target="_blank"
               rel="noreferrer"
               ><span data-i18n="linkedin">LinkedIn</span></a
@@ -176,7 +179,6 @@
         </ul>
       </section>
     </main>
-    <button class="mode-switch web-mode-switch" type="button" data-mode="terminal" data-i18n="terminalMode" hidden>Modo terminal</button>
     <section class="terminal-view" aria-label="Terminal" hidden>
       <div class="terminal-topbar">
         <span>joão@portfolio:~</span>
@@ -188,19 +190,23 @@
           <button class="mode-switch" type="button" data-mode="web" data-i18n="webMode">Modo web</button>
         </div>
       </div>
-      <div class="terminal-shell">
-        <h1>João Vítor de Souza Coura</h1>
-        <p data-i18n="role">Desenvolvedor Backend</p>
-        <p data-i18n="commandInitial">Digite help para ver os comandos disponíveis.</p>
+      <div class="terminal-layout">
+        <div class="terminal-shell">
+          <h1>João Vítor de Souza Coura</h1>
+          <p data-i18n="role">Desenvolvedor Backend</p>
+          <p data-i18n="commandInitial">Digite help para ver os comandos disponíveis.</p>
+          <p id="terminal-completion-hint" data-i18n="commandCompletionHint">Pressione Tab para completar comandos e ver opções.</p>
+          <form id="terminal-form">
+            <label for="terminal-input" data-i18n="commandLabel">Comando</label>
+            <div class="terminal-prompt">
+              <span aria-hidden="true">joão@portfolio:~$</span>
+              <input id="terminal-input" type="text" autocomplete="off" spellcheck="false" aria-describedby="terminal-completion-hint" />
+              <button type="submit" data-i18n="runCommand">Executar</button>
+            </div>
+          </form>
+          <p id="terminal-completions" aria-live="polite"></p>
+        </div>
         <div id="terminal-transcript" aria-live="polite"></div>
-        <form id="terminal-form">
-          <label for="terminal-input" data-i18n="commandLabel">Comando</label>
-          <div class="terminal-prompt">
-            <span aria-hidden="true">joão@portfolio:~$</span>
-            <input id="terminal-input" type="text" autocomplete="off" spellcheck="false" />
-            <button type="submit" data-i18n="runCommand">Executar</button>
-          </div>
-        </form>
       </div>
     </section>
   </body>

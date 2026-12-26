@@ -21,7 +21,8 @@ const translations = {
     commandLabel: "Comando",
     runCommand: "Executar",
     commandInitial: "Digite help para ver os comandos disponíveis.",
-    commandHelp: "Comandos disponíveis: help, about, skills, experience, education, contact",
+    commandCompletionHint: "Pressione Tab para completar comandos e ver opções.",
+    commandHelp: "Comandos disponíveis: help, about, skills, experience, education, contact, clear",
     commandUnknown: "Comando não reconhecido. Digite help para ver os comandos disponíveis.",
     commandOpened: "Abrindo seção:",
     aboutTitle: "Sobre",
@@ -81,7 +82,8 @@ const translations = {
     commandLabel: "Command",
     runCommand: "Run",
     commandInitial: "Type help to see the available commands.",
-    commandHelp: "Available commands: help, about, skills, experience, education, contact",
+    commandCompletionHint: "Press Tab to complete commands and see options.",
+    commandHelp: "Available commands: help, about, skills, experience, education, contact, clear",
     commandUnknown: "Command not recognized. Type help to see the available commands.",
     commandOpened: "Opening section:",
     aboutTitle: "About",
@@ -154,6 +156,7 @@ const webModeSwitch = document.querySelector(".web-mode-switch");
 
 function setMode(mode, moveFocus = false) {
   const terminal = mode === "terminal";
+  document.body.classList.toggle("web-mode", !terminal);
   terminalView.hidden = !terminal;
   webHeader.hidden = terminal;
   webMain.hidden = terminal;
@@ -192,6 +195,29 @@ const commandSections = new Map([
 const terminalTranscript = document.querySelector("#terminal-transcript");
 const terminalInput = document.querySelector("#terminal-input");
 const terminalEntries = [];
+const terminalCommands = ["help", ...commandSections.keys(), "clear"];
+const terminalCompletions = document.querySelector("#terminal-completions");
+
+terminalInput.addEventListener("input", () => {
+  terminalCompletions.textContent = "";
+});
+
+terminalInput.addEventListener("keydown", (event) => {
+  if (event.key !== "Tab" || event.shiftKey || event.ctrlKey || event.altKey || event.metaKey) return;
+  const prefix = terminalInput.value.trim().toLowerCase();
+  const matches = terminalCommands.filter((command) => command.startsWith(prefix));
+  if (!matches.length) return;
+  let completion = matches[0];
+  while (!matches.every((command) => command.startsWith(completion))) {
+    completion = completion.slice(0, -1);
+  }
+  const suggestions = matches.length > 1 ? matches.join("  ") : "";
+  if (terminalInput.value !== completion || terminalCompletions.textContent !== suggestions) {
+    event.preventDefault();
+    terminalInput.value = completion;
+    terminalCompletions.textContent = suggestions;
+  }
+});
 
 function renderTerminalTranscript() {
   const language = document.documentElement.lang === "pt-BR" ? "pt" : "en";
@@ -229,8 +255,9 @@ document.querySelector("#terminal-form").addEventListener("submit", (event) => {
   const command = terminalInput.value.trim().toLowerCase();
   if (!command) return;
   terminalTranscript.replaceChildren();
-  terminalEntries.splice(0, terminalEntries.length, command);
+  terminalEntries.splice(0, terminalEntries.length, ...(command === "clear" ? [] : [command]));
   terminalInput.value = "";
+  terminalCompletions.textContent = "";
   renderTerminalTranscript();
 });
 

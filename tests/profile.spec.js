@@ -34,6 +34,19 @@ test("SITE-05 section links navigate to their corresponding section", async ({ p
   await expect(page.locator("#experiencia")).toBeInViewport();
 });
 
+test("navigation stays at the top when scrolling and does not cover section links", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await openWeb(page);
+  const header = page.locator(".site-header");
+  await page.evaluate(() => window.scrollTo(0, 500));
+  await expect.poll(async () => (await header.boundingBox()).y).toBe(0);
+
+  await page.getByRole("navigation").getByRole("link", { name: "Experiência" }).click();
+  const headerBox = await header.boundingBox();
+  const sectionBox = await page.locator("#experiencia").boundingBox();
+  expect(sectionBox.y).toBeGreaterThanOrEqual(headerBox.y + headerBox.height);
+});
+
 test("SITE-09 initially displays Portuguese content", async ({ page }) => {
   await openWeb(page);
   await expect(page.locator("html")).toHaveAttribute("lang", "pt-BR");
@@ -135,7 +148,7 @@ test("SITE-11 provides the supplied LinkedIn, GitHub, GitLab, and email destinat
   );
   await expect(contact.getByRole("link", { name: "LinkedIn" })).toHaveAttribute(
     "href",
-    "https://www.linkedin.com/in/jo%C3%A3o-v%C3%ADtor-de-souza-coura-b435381a9/",
+    "https://www.linkedin.com/in/joao-v%C3%ADtor-de-souza-coura-b435381a9/",
   );
   await expect(contact.getByRole("link", { name: "GitHub" })).toHaveAttribute(
     "href",
@@ -209,14 +222,14 @@ test("SITE-10 switches profile content, guidance, and contact labels between Eng
   await expect(page.locator("#sobre")).toContainText("I'm João, a backend developer");
   await expect(page.locator("#experiencia")).toContainText("Backend developer");
   await expect(page.locator("#formacao")).toContainText("Bachelor's degree in Information Systems");
-  await expect(page.locator(".command-guidance")).toContainText("type help");
+  await expect(page.locator(".command-guidance")).toBeHidden();
   await expect(page.locator("#contato")).toContainText("Get in touch or find my work");
   await expect(page.getByRole("button", { name: "EN" })).toHaveAttribute("aria-pressed", "true");
 
   await page.getByRole("button", { name: "PT" }).click();
   await expect(page.locator("html")).toHaveAttribute("lang", "pt-BR");
   await expect(page.locator("#sobre")).toContainText("Sou João, desenvolvedor backend");
-  await expect(page.locator(".command-guidance")).toContainText("digite help");
+  await expect(page.locator(".command-guidance")).toBeHidden();
   await expect(page.getByRole("button", { name: "PT" })).toHaveAttribute("aria-pressed", "true");
 });
 
@@ -238,31 +251,112 @@ test("SITE-06 lets visitors switch languages with keyboard focus and visible foc
   await expect(page.locator("html")).toHaveAttribute("lang", "en");
 });
 
-test("SITE-06 lets visitors focus and submit the command input by keyboard", async ({ page }) => {
+test("SITE-06 keeps the web page free of terminal command controls", async ({ page }) => {
   await openWeb(page);
-  const commandInput = page.getByRole("textbox", { name: "Comando" });
-  for (let tab = 0; tab < 10; tab += 1) {
-    await page.keyboard.press("Tab");
+  await expect(page.locator(".command-guidance")).toBeHidden();
+  await expect(page.locator("#command-form")).toBeHidden();
+});
+
+test("web mode places the terminal switch next to the language selector", async ({ page }) => {
+  await openWeb(page);
+  for (const width of [320, 768, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    const language = page.locator(".site-header .language-switch");
+    const mode = page.locator(".site-header .web-mode-switch");
+    await expect(mode).toBeVisible();
+    const languageBox = await language.boundingBox();
+    const modeBox = await mode.boundingBox();
+    expect(modeBox.x - (languageBox.x + languageBox.width)).toBeGreaterThanOrEqual(0);
+    expect(modeBox.x - (languageBox.x + languageBox.width)).toBeLessThanOrEqual(12);
+    expect(Math.abs(modeBox.y + modeBox.height / 2 - languageBox.y - languageBox.height / 2)).toBeLessThan(1);
   }
-  await expect(commandInput).toHaveCSS("outline-style", "solid");
-  await expect(commandInput).toBeFocused();
-  await page.keyboard.type("education");
-  await page.keyboard.press("Enter");
-  await expect(page).toHaveURL(/#formacao$/);
-  await expect(page.locator("#formacao")).toBeInViewport();
 });
 
 test("SITE-12 displays the available local commands when help is submitted", async ({ page }) => {
   await openWeb(page);
+  await page.getByRole("button", { name: "Modo terminal" }).click();
   await page.getByRole("textbox", { name: "Comando" }).fill("help");
   await page.getByRole("button", { name: "Executar" }).click();
-  await expect(page.locator("#command-output")).toHaveText(
+  await expect(page.locator("#terminal-transcript")).toContainText(
     "Comandos disponíveis: help, about, skills, experience, education, contact",
   );
 });
 
-test("SITE-13 navigates to each corresponding section for supported commands", async ({ page }) => {
+test("terminal completes commands and shows ambiguous matches without trapping Tab", async ({ page }) => {
+  await page.goto("/");
+  const input = page.locator("#terminal-input");
+  const completions = page.locator("#terminal-completions");
+  await input.focus();
+  await input.press("Tab");
+  await expect(completions).toHaveText("help  about  skills  experience  education  contact  clear");
+  await expect(input).toBeFocused();
+  await input.fill("  He");
+  await input.press("Tab");
+  await expect(input).toHaveValue("help");
+  await expect(completions).toBeEmpty();
+  await expect(input).toBeFocused();
+  await input.press("Enter");
+  await expect(page.locator("#terminal-transcript")).toContainText("Comandos disponíveis");
+
+  await input.fill("e");
+  await input.press("Tab");
+  await expect(input).toHaveValue("e");
+  await expect(completions).toHaveText("experience  education");
+  await expect(input).toBeFocused();
+  await input.press("Tab");
+  await expect(page.locator("#terminal-form button")).toBeFocused();
+  await input.fill("unknown");
+  await input.press("Tab");
+  await expect(input).toHaveValue("unknown");
+  await expect(page.locator("#terminal-form button")).toBeFocused();
+
+  await page.getByRole("button", { name: "EN" }).click();
+  await expect(page.locator("#terminal-completion-hint")).toContainText("Press Tab");
+});
+
+test("clear empties terminal output and remains cleared after changing language", async ({ page }) => {
+  await page.goto("/");
+  const input = page.locator("#terminal-input");
+  const transcript = page.locator("#terminal-transcript");
+  await input.fill("help");
+  await input.press("Enter");
+  await expect(transcript).toContainText("clear");
+  await input.fill("cl");
+  await input.press("Tab");
+  await expect(input).toHaveValue("clear");
+  await input.press("Enter");
+  await expect(transcript).toBeEmpty();
+  await expect(input).toBeEmpty();
+  await page.getByRole("button", { name: "EN" }).click();
+  await expect(transcript).toBeEmpty();
+  await input.fill("about");
+  await input.press("Enter");
+  await expect(transcript).toContainText("About");
+});
+
+test("terminal output appears beside the prompt on wide screens and stacks on narrow screens", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
   await openWeb(page);
+  await page.getByRole("button", { name: "Modo terminal" }).click();
+  await page.getByRole("textbox", { name: "Comando" }).fill("help");
+  await page.getByRole("button", { name: "Executar" }).click();
+
+  const shell = page.locator(".terminal-shell");
+  const transcript = page.locator("#terminal-transcript");
+  const wideShell = await shell.boundingBox();
+  const wideOutput = await transcript.boundingBox();
+  expect(wideOutput.x).toBeGreaterThanOrEqual(wideShell.x + wideShell.width);
+
+  await page.setViewportSize({ width: 320, height: 900 });
+  const narrowShell = await shell.boundingBox();
+  const narrowOutput = await transcript.boundingBox();
+  expect(narrowOutput.y).toBeGreaterThanOrEqual(narrowShell.y + narrowShell.height);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+});
+
+test("SITE-13 displays each corresponding section for supported terminal commands", async ({ page }) => {
+  await openWeb(page);
+  await page.getByRole("button", { name: "Modo terminal" }).click();
   const commandInput = page.getByRole("textbox", { name: "Comando" });
   for (const [command, section] of [
     ["about", "sobre"],
@@ -273,16 +367,17 @@ test("SITE-13 navigates to each corresponding section for supported commands", a
   ]) {
     await commandInput.fill(command);
     await page.getByRole("button", { name: "Executar" }).click();
-    await expect(page).toHaveURL(new RegExp(`#${section}$`));
-    await expect(page.locator(`#${section}`)).toBeInViewport();
+    const title = await page.locator(`#${section} h2`).textContent();
+    await expect(page.locator("#terminal-transcript")).toContainText(title);
   }
 });
 
 test("SITE-14 reports an unknown command and suggests help", async ({ page }) => {
   await openWeb(page);
+  await page.getByRole("button", { name: "Modo terminal" }).click();
   await page.getByRole("textbox", { name: "Comando" }).fill("not-a-command");
   await page.getByRole("button", { name: "Executar" }).click();
-  await expect(page.locator("#command-output")).toHaveText(
+  await expect(page.locator("#terminal-transcript")).toContainText(
     "Comando não reconhecido. Digite help para ver os comandos disponíveis.",
   );
 });
@@ -291,25 +386,27 @@ test("SITE-15 handles command text locally without a server request or command e
   page,
 }) => {
   await openWeb(page);
+  await page.getByRole("button", { name: "Modo terminal" }).click();
   let requestsAfterLoad = 0;
   page.on("request", () => {
     requestsAfterLoad += 1;
   });
   await page.getByRole("textbox", { name: "Comando" }).fill("about; alert('not local')");
   await page.getByRole("button", { name: "Executar" }).click();
-  await expect(page.locator("#command-output")).toContainText("Comando não reconhecido");
+  await expect(page.locator("#terminal-transcript")).toContainText("Comando não reconhecido");
   expect(requestsAfterLoad).toBe(0);
   await expect(page).toHaveURL(/\/$/);
 });
 
 test("SITE-16 leaves the current section unchanged for an empty command", async ({ page }) => {
   await openWeb(page);
+  await page.getByRole("button", { name: "Modo terminal" }).click();
   await page.getByRole("textbox", { name: "Comando" }).fill("experience");
   await page.getByRole("button", { name: "Executar" }).click();
-  await expect(page).toHaveURL(/#experiencia$/);
-  const output = await page.locator("#command-output").textContent();
+  const transcript = page.locator("#terminal-transcript");
+  await expect(transcript).toContainText("Oliveira Trust");
+  const output = await transcript.textContent();
   await page.getByRole("textbox", { name: "Comando" }).fill("   ");
   await page.keyboard.press("Enter");
-  await expect(page).toHaveURL(/#experiencia$/);
-  await expect(page.locator("#command-output")).toHaveText(output);
+  await expect(transcript).toHaveText(output);
 });
