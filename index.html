@@ -189,5 +189,28 @@
         </ul>
       </section>
     </main>
+    <button class="mode-switch web-mode-switch" type="button" data-mode="terminal" data-i18n="terminalMode" hidden>Modo terminal</button>
+    <section class="terminal-view" aria-label="Terminal" hidden>
+      <div class="terminal-topbar">
+        <span>joão@portfolio:~</span>
+        <div class="terminal-controls">
+          <div class="language-switch" role="group" aria-label="Idioma / Language">
+            <button type="button" data-language="pt" aria-pressed="true">PT</button>
+            <button type="button" data-language="en" aria-pressed="false">EN</button>
+          </div>
+          <button class="mode-switch" type="button" data-mode="web" data-i18n="webMode">Modo web</button>
+        </div>
+      </div>
+      <div class="terminal-shell">
+        <h1>João Vítor de Souza Coura</h1>
+        <p data-i18n="role">Desenvolvedor Backend</p>
+        <p data-i18n="commandInitial">Digite help para ver os comandos disponíveis.</p>
+        <label for="terminal-input" data-i18n="commandLabel">Comando</label>
+        <div class="terminal-prompt">
+          <span aria-hidden="true">joão@portfolio:~$</span>
+          <input id="terminal-input" type="text" autocomplete="off" spellcheck="false" />
+        </div>
+      </div>
+    </section>
   </body>
 </html>

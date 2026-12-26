@@ -1,5 +1,7 @@
 # Dual-Mode Portfolio Specification
 
+**Approved**: 2026-12-26 - user: "spec approved."
+
 ## Problem Statement
 
 Visitors need a full terminal-style way to explore the portfolio, while retaining the existing conventional web experience.

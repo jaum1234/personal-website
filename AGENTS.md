@@ -15,7 +15,9 @@ This is João Vítor de Souza Coura's terminal-inspired personal portfolio. It i
 
 - Install dependencies: `npm ci`.
 - Start the local server: `node server.js` (port 4173).
-- Run browser tests: `npm test`. Playwright requires its Chromium browser to be installed; if needed, run `npx playwright install chromium`.
+- Run browser tests with the project's version-matched Playwright image:
+  `docker run --rm --init --ipc=host --user "$(id -u):$(id -g)" -v "$(pwd):/work" -w /work mcr.microsoft.com/playwright:v1.66.1-noble ./node_modules/.bin/playwright test --reporter=list`.
+  Running as the current user avoids root-owned test artifacts. Alternatively, `npm test` works when the matching Playwright Chromium is installed locally.
 - There are no configured build or lint scripts. Add or update browser tests when changing observable behavior.
 
 ## Project conventions

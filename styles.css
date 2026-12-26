@@ -29,6 +29,76 @@ body {
   min-width: 320px;
 }
 
+[hidden] {
+  display: none !important;
+}
+
+.mode-switch {
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  background: transparent;
+  color: var(--accent);
+  font: inherit;
+  cursor: pointer;
+}
+
+.web-mode-switch {
+  display: block;
+  margin: 24px auto;
+}
+
+.terminal-view {
+  min-height: 100vh;
+  padding: clamp(20px, 5vw, 64px);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.terminal-topbar, .terminal-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.terminal-shell {
+  width: min(100%, 900px);
+  margin: 14vh auto 0;
+}
+
+.terminal-shell h1 {
+  font-size: clamp(1.8rem, 5vw, 3.5rem);
+  overflow-wrap: anywhere;
+}
+
+.terminal-shell label {
+  display: block;
+  margin-top: 48px;
+  color: var(--muted);
+}
+
+.terminal-prompt {
+  display: flex;
+  gap: 12px;
+  padding: 18px;
+  border-left: 3px solid var(--accent);
+  background: #1a1d18;
+}
+
+.terminal-prompt input {
+  min-width: 0;
+  flex: 1;
+  border: 0;
+  color: inherit;
+  background: transparent;
+  font: inherit;
+}
+
+.terminal-prompt input:focus-visible {
+  outline: 2px solid var(--accent);
+}
+
 .site-header {
   min-height: 68px;
   padding: 0 clamp(20px, 7vw, 104px);

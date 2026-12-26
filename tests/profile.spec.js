@@ -1,22 +1,33 @@
 const { test, expect } = require("@playwright/test");
 
-test("SITE-01 displays João's name and backend developer role", async ({ page }) => {
+async function openWeb(page) {
   await page.goto("/");
+  await page.getByRole("button", { name: "Modo web" }).click();
+  await page.evaluate(() => {
+    document.body.tabIndex = -1;
+    document.body.focus();
+    document.body.removeAttribute("tabindex");
+    window.scrollTo(0, 0);
+  });
+}
+
+test("SITE-01 displays João's name and backend developer role", async ({ page }) => {
+  await openWeb(page);
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(
     "João Vítor de Souza Coura",
   );
-  await expect(page.getByText("Desenvolvedor Backend", { exact: true })).toBeVisible();
+  await expect(page.locator("main").getByText("Desenvolvedor Backend", { exact: true })).toBeVisible();
 });
 
 test("SITE-04 provides visible links to every profile section", async ({ page }) => {
-  await page.goto("/");
+  await openWeb(page);
   for (const section of ["Sobre", "Habilidades", "Experiência", "Formação", "Contato"]) {
     await expect(page.getByRole("navigation").getByRole("link", { name: section })).toBeVisible();
   }
 });
 
 test("SITE-05 section links navigate to their corresponding section", async ({ page }) => {
-  await page.goto("/");
+  await openWeb(page);
   const link = page.getByRole("navigation").getByRole("link", { name: "Experiência" });
   await link.click();
   await expect(page).toHaveURL(/#experiencia$/);
@@ -24,13 +35,13 @@ test("SITE-05 section links navigate to their corresponding section", async ({ p
 });
 
 test("SITE-09 initially displays Portuguese content", async ({ page }) => {
-  await page.goto("/");
+  await openWeb(page);
   await expect(page.locator("html")).toHaveAttribute("lang", "pt-BR");
   await expect(page.getByRole("navigation").getByRole("link", { name: "Sobre" })).toBeVisible();
 });
 
 test("SITE-02 presents an about section and skills from the supplied biography", async ({ page }) => {
-  await page.goto("/");
+  await openWeb(page);
   await expect(page.locator("#sobre")).toContainText("desenvolvedor backend");
   for (const skill of ["PHP", "Laravel", "Node.js", "NestJS", "React", "PostgreSQL", "Docker"]) {
     await expect(page.locator("#habilidades")).toContainText(skill);
@@ -40,7 +51,7 @@ test("SITE-02 presents an about section and skills from the supplied biography",
 test("SITE-03 presents supplied Oliveira Trust and STUDIO VS roles and accomplishments", async ({
   page,
 }) => {
-  await page.goto("/");
+  await openWeb(page);
   const experience = page.locator("#experiencia");
   for (const detail of [
     "Oliveira Trust",
@@ -68,7 +79,7 @@ test("SITE-03 presents supplied Oliveira Trust and STUDIO VS roles and accomplis
 });
 
 test("SITE-18 presents the supplied Information Systems degree and dates", async ({ page }) => {
-  await page.goto("/");
+  await openWeb(page);
   const education = page.locator("#formacao");
   await expect(education).toContainText(
     "Universidade Federal do Estado do Rio de Janeiro (UNIRIO)",
@@ -80,7 +91,7 @@ test("SITE-18 presents the supplied Information Systems degree and dates", async
 test("SITE-19 presents Siscollab and its supplied technologies and delivery work", async ({
   page,
 }) => {
-  await page.goto("/");
+  await openWeb(page);
   const education = page.locator("#formacao");
   await expect(education).toContainText("TCC: Siscollab");
   await expect(education).toContainText("rede social");
@@ -118,7 +129,7 @@ test("SITE-19 presents Siscollab and its supplied technologies and delivery work
 test("SITE-11 provides the supplied LinkedIn, GitHub, GitLab, and email destinations", async ({
   page,
 }) => {
-  await page.goto("/");
+  await openWeb(page);
   const contact = page.locator("#contato");
   await expect(contact.getByRole("link", { name: "joaovitorsouzacoura@gmail.com" })).toHaveAttribute(
     "href",
@@ -155,7 +166,7 @@ test("SITE-17 keeps Portuguese profile and working section and contact links wit
 });
 
 test("SITE-06 lets visitors focus and activate section navigation by keyboard", async ({ page }) => {
-  await page.goto("/");
+  await openWeb(page);
   await page.keyboard.press("Tab");
   await page.keyboard.press("Tab");
   const aboutLink = page.getByRole("navigation").getByRole("link", { name: "Sobre" });
@@ -167,7 +178,7 @@ test("SITE-06 lets visitors focus and activate section navigation by keyboard", 
 });
 
 test("SITE-07 fits the page within 320, 768, and 1440 pixel viewports", async ({ page }) => {
-  await page.goto("/");
+  await openWeb(page);
   for (const width of [320, 768, 1440]) {
     await page.setViewportSize({ width, height: 900 });
     const dimensions = await page.evaluate(() => ({
@@ -184,14 +195,14 @@ test("SITE-08 disables nonessential smooth scrolling for reduced-motion visitors
   page,
 }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.goto("/");
+  await openWeb(page);
   await expect(page.locator("html")).toHaveCSS("scroll-behavior", "auto");
 });
 
 test("SITE-10 switches profile content, guidance, and contact labels between English and Portuguese", async ({
   page,
 }) => {
-  await page.goto("/");
+  await openWeb(page);
   await page.getByRole("button", { name: "EN" }).click();
   await expect(page.locator("html")).toHaveAttribute("lang", "en");
   for (const section of ["About", "Skills", "Experience", "Education", "Contact"]) {
@@ -214,7 +225,7 @@ test("SITE-10 switches profile content, guidance, and contact labels between Eng
 test("SITE-06 lets visitors switch languages with keyboard focus and visible focus", async ({
   page,
 }) => {
-  await page.goto("/");
+  await openWeb(page);
   for (let tab = 0; tab < 7; tab += 1) {
     await page.keyboard.press("Tab");
   }
@@ -230,7 +241,7 @@ test("SITE-06 lets visitors switch languages with keyboard focus and visible foc
 });
 
 test("SITE-06 lets visitors focus and submit the command input by keyboard", async ({ page }) => {
-  await page.goto("/");
+  await openWeb(page);
   const commandInput = page.getByRole("textbox", { name: "Comando" });
   for (let tab = 0; tab < 10; tab += 1) {
     await page.keyboard.press("Tab");
@@ -244,7 +255,7 @@ test("SITE-06 lets visitors focus and submit the command input by keyboard", asy
 });
 
 test("SITE-12 displays the available local commands when help is submitted", async ({ page }) => {
-  await page.goto("/");
+  await openWeb(page);
   await page.getByRole("textbox", { name: "Comando" }).fill("help");
   await page.getByRole("button", { name: "Executar" }).click();
   await expect(page.locator("#command-output")).toHaveText(
@@ -253,7 +264,7 @@ test("SITE-12 displays the available local commands when help is submitted", asy
 });
 
 test("SITE-13 navigates to each corresponding section for supported commands", async ({ page }) => {
-  await page.goto("/");
+  await openWeb(page);
   const commandInput = page.getByRole("textbox", { name: "Comando" });
   for (const [command, section] of [
     ["about", "sobre"],
@@ -270,7 +281,7 @@ test("SITE-13 navigates to each corresponding section for supported commands", a
 });
 
 test("SITE-14 reports an unknown command and suggests help", async ({ page }) => {
-  await page.goto("/");
+  await openWeb(page);
   await page.getByRole("textbox", { name: "Comando" }).fill("not-a-command");
   await page.getByRole("button", { name: "Executar" }).click();
   await expect(page.locator("#command-output")).toHaveText(
@@ -281,7 +292,7 @@ test("SITE-14 reports an unknown command and suggests help", async ({ page }) =>
 test("SITE-15 handles command text locally without a server request or command execution", async ({
   page,
 }) => {
-  await page.goto("/");
+  await openWeb(page);
   let requestsAfterLoad = 0;
   page.on("request", () => {
     requestsAfterLoad += 1;
@@ -294,7 +305,7 @@ test("SITE-15 handles command text locally without a server request or command e
 });
 
 test("SITE-16 leaves the current section unchanged for an empty command", async ({ page }) => {
-  await page.goto("/");
+  await openWeb(page);
   await page.getByRole("textbox", { name: "Comando" }).fill("experience");
   await page.getByRole("button", { name: "Executar" }).click();
   await expect(page).toHaveURL(/#experiencia$/);

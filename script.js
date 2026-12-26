@@ -1,5 +1,7 @@
 const translations = {
   pt: {
+    webMode: "Modo web",
+    terminalMode: "Modo terminal",
     portfolioLabel: "PORTFÓLIO PESSOAL",
     profileIndex: "01 / PERFIL",
     stackIndex: "02 / STACK",
@@ -64,6 +66,8 @@ const translations = {
     gitlab: "GitLab",
   },
   en: {
+    webMode: "Web mode",
+    terminalMode: "Terminal mode",
     portfolioLabel: "PERSONAL PORTFOLIO",
     profileIndex: "01 / PROFILE",
     stackIndex: "02 / STACK",
@@ -153,6 +157,27 @@ function setLanguage(language) {
 for (const button of document.querySelectorAll("[data-language]")) {
   button.addEventListener("click", () => setLanguage(button.dataset.language));
 }
+
+const terminalView = document.querySelector(".terminal-view");
+const webHeader = document.querySelector(".site-header");
+const webMain = document.querySelector("main");
+const webModeSwitch = document.querySelector(".web-mode-switch");
+
+function setMode(mode, moveFocus = false) {
+  const terminal = mode === "terminal";
+  terminalView.hidden = !terminal;
+  webHeader.hidden = terminal;
+  webMain.hidden = terminal;
+  webModeSwitch.hidden = terminal;
+  if (moveFocus) {
+    (terminal ? document.querySelector("#terminal-input") : webModeSwitch).focus();
+  }
+}
+
+for (const button of document.querySelectorAll("[data-mode]")) {
+  button.addEventListener("click", () => setMode(button.dataset.mode, true));
+}
+setMode("terminal");
 
 const commandInput = document.querySelector("#command-input");
 const commandOutput = document.querySelector("#command-output");
