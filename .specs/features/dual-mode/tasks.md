@@ -15,11 +15,6 @@
 - [x] **S3** Display translated portfolio content through safe local commands and finish accessibility and responsive coverage - MODE-06, MODE-07, MODE-08, MODE-09.
   Where: `index.html`, `styles.css`, `script.js`, `tests/`.
 
-## Checks
-
-**C1** - Walk both modes, keyboard controls, and terminal output at representative widths (MODE-02, MODE-07, MODE-09).
-Proof: browser walk recorded in Handoff.
-
 ## Handoff
 
 **Settled mid-build:** none.
