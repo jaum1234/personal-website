@@ -23,5 +23,5 @@ Each slice includes its own requirement-named tests and a local commit. The firs
 ## Handoff
 
 **Settled mid-build:** none.
-**Dispatched:** none.
+**Dispatched:** Verifier at 4f32eb67ff14b3a8fe7302c204b71711ddab4b9c; returned.
 **Walked:** Chromium at the local static server. Profile story: opened `/`, inspected About, Skills, Experience, Education and Contact. Navigation story: activated a section link with the keyboard and repeated at 320, 768 and 1440 CSS px; opened with JavaScript disabled and followed the Education link and GitHub contact link. Language/contact story: switched PT → EN → PT and checked translated sections, command guidance, and supplied contact destinations. Command story: submitted `help`, all five section commands, an unknown command, and whitespace-only input; verified command navigation and no request on submission.
