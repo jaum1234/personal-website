@@ -13,7 +13,7 @@ The first slice installs the matching Playwright package and creates the tests. 
 
 - [x] **S1** Show a usable Portuguese profile and section navigation - SITE-01, SITE-04, SITE-05, SITE-09
 - [x] **S2** Present biography, experience, education and Siscollab - SITE-02, SITE-03, SITE-18, SITE-19
-- [ ] **S3** Provide contact links and the no-JavaScript fallback - SITE-11, SITE-17
+- [x] **S3** Provide contact links and the no-JavaScript fallback - SITE-11, SITE-17
 - [ ] **S4** Support accessible interaction and responsive presentation - SITE-06, SITE-07, SITE-08
 - [ ] **S5** Switch between Portuguese and English - SITE-10
 - [ ] **S6** Provide the local command prompt - SITE-12, SITE-13, SITE-14, SITE-15, SITE-16

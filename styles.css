@@ -182,3 +182,17 @@ h2 {
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
   font-size: 0.78rem;
 }
+
+.contact-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  padding: 0;
+  list-style: none;
+}
+
+.contact-list a {
+  color: var(--accent);
+  text-decoration-color: var(--line);
+  text-underline-offset: 4px;
+}

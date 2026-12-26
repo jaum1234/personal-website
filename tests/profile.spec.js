@@ -100,3 +100,42 @@ test("SITE-19 presents Siscollab and its supplied technologies and delivery work
     await expect(education).toContainText(technology);
   }
 });
+
+test("SITE-11 provides the supplied LinkedIn, GitHub, GitLab, and email destinations", async ({
+  page,
+}) => {
+  await page.goto("/");
+  const contact = page.locator("#contato");
+  await expect(contact.getByRole("link", { name: "joaovitorsouzacoura@gmail.com" })).toHaveAttribute(
+    "href",
+    "mailto:joaovitorsouzacoura@gmail.com",
+  );
+  await expect(contact.getByRole("link", { name: "LinkedIn" })).toHaveAttribute(
+    "href",
+    "https://www.linkedin.com/in/jo%C3%A3o-v%C3%ADtor-de-souza-coura-b435381a9/",
+  );
+  await expect(contact.getByRole("link", { name: "GitHub" })).toHaveAttribute(
+    "href",
+    "https://github.com/jaum1234",
+  );
+  await expect(contact.getByRole("link", { name: "GitLab" })).toHaveAttribute(
+    "href",
+    "https://gitlab.com/jaum1234",
+  );
+});
+
+test("SITE-17 keeps Portuguese profile and working section and contact links without JavaScript", async ({
+  browser,
+}) => {
+  const page = await browser.newPage({ javaScriptEnabled: false });
+  await page.goto("/");
+  await page.getByRole("navigation").getByRole("link", { name: "Formação" }).click();
+  await expect(page).toHaveURL(/#formacao$/);
+  await expect(page.locator("#formacao")).toBeInViewport();
+  await expect(page.locator("#sobre")).toContainText("desenvolvedor backend");
+  await expect(page.locator("#contato").getByRole("link", { name: "GitHub" })).toHaveAttribute(
+    "href",
+    "https://github.com/jaum1234",
+  );
+  await page.close();
+});
