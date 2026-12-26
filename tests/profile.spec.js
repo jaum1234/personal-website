@@ -139,3 +139,37 @@ test("SITE-17 keeps Portuguese profile and working section and contact links wit
   );
   await page.close();
 });
+
+test("SITE-06 lets visitors focus and activate section navigation by keyboard", async ({ page }) => {
+  await page.goto("/");
+  await page.keyboard.press("Tab");
+  await page.keyboard.press("Tab");
+  const aboutLink = page.getByRole("navigation").getByRole("link", { name: "Sobre" });
+  await expect(aboutLink).toBeFocused();
+  await expect(aboutLink).toHaveCSS("outline-style", "solid");
+  await page.keyboard.press("Enter");
+  await expect(page).toHaveURL(/#sobre$/);
+  await expect(page.locator("#sobre")).toBeInViewport();
+});
+
+test("SITE-07 fits the page within 320, 768, and 1440 pixel viewports", async ({ page }) => {
+  await page.goto("/");
+  for (const width of [320, 768, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    const dimensions = await page.evaluate(() => ({
+      pageWidth: document.documentElement.scrollWidth,
+      viewportWidth: window.innerWidth,
+    }));
+    expect(dimensions.pageWidth, `page width at ${width}px viewport`).toBeLessThanOrEqual(
+      dimensions.viewportWidth,
+    );
+  }
+});
+
+test("SITE-08 disables nonessential smooth scrolling for reduced-motion visitors", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  await expect(page.locator("html")).toHaveCSS("scroll-behavior", "auto");
+});
