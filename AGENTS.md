@@ -28,10 +28,18 @@ or scope. Install the hooks with `npm run hooks:install`.
 
 # Development philosophy
 
-1. Plan the work and present the plan to the user before implementation.
+1. Plan the work, present the plan to the user, and obtain user approval before implementation begins.
 2. Implement using test-driven development: **RED → GREEN → Refactor**. First
    write a failing test, then make it pass, then refactor while keeping tests
    passing.
-3. Implementation must always be performed by a **Luna 6 subagent**.
-4. If planning is delegated to a subagent, use **GPT-6.1 Terra** as that
+3. Test observable behavior rather than mirroring production code's internal
+   structure, so behavior-preserving refactors do not unnecessarily break tests.
+4. Implementation must always be performed by a **Luna 6 subagent**.
+5. If planning is delegated to a subagent, use **GPT-6.1 Terra** as that
    subagent's model.
+6. Every implementation plan must specify one or more verification commands.
+   The implementer and an independent reviewer must each run all those commands
+   to check the implementation against the plan.
+7. After implementation, dispatch an independent reviewer subagent using
+   **GPT-6.1 Terra**. The reviewer must run all verification commands and any
+   applicable checks.
