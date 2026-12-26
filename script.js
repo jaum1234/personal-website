@@ -16,6 +16,12 @@ const translations = {
     introCopy: "Construindo sistemas confiáveis, uma solução de cada vez.",
     introLink: "Conheça meu trabalho",
     commandGuidance: "Dica: digite help no terminal interativo para ver os comandos disponíveis.",
+    commandLabel: "Comando",
+    runCommand: "Executar",
+    commandInitial: "Digite help para ver os comandos disponíveis.",
+    commandHelp: "Comandos disponíveis: help, about, skills, experience, education, contact",
+    commandUnknown: "Comando não reconhecido. Digite help para ver os comandos disponíveis.",
+    commandOpened: "Abrindo seção:",
     aboutTitle: "Sobre",
     aboutCopy:
       "Sou João, desenvolvedor backend com experiência na construção e evolução de sistemas. Trabalho com APIs, processamento de tarefas e ferramentas que ajudam equipes a entregar software com confiança.",
@@ -70,6 +76,12 @@ const translations = {
     introCopy: "Building reliable systems, one solution at a time.",
     introLink: "Explore my work",
     commandGuidance: "Tip: type help in the interactive terminal to see available commands.",
+    commandLabel: "Command",
+    runCommand: "Run",
+    commandInitial: "Type help to see the available commands.",
+    commandHelp: "Available commands: help, about, skills, experience, education, contact",
+    commandUnknown: "Command not recognized. Type help to see the available commands.",
+    commandOpened: "Opening section:",
     aboutTitle: "About",
     aboutCopy:
       "I'm João, a backend developer experienced in building and evolving systems. I work with APIs, job processing, and tools that help teams deliver software with confidence.",
@@ -133,3 +145,42 @@ function setLanguage(language) {
 for (const button of document.querySelectorAll("[data-language]")) {
   button.addEventListener("click", () => setLanguage(button.dataset.language));
 }
+
+const commandInput = document.querySelector("#command-input");
+const commandOutput = document.querySelector("#command-output");
+const commandSections = new Map([
+  ["about", "sobre"],
+  ["skills", "habilidades"],
+  ["experience", "experiencia"],
+  ["education", "formacao"],
+  ["contact", "contato"],
+]);
+
+function runCommand() {
+  const command = commandInput.value.trim().toLowerCase();
+  if (!command) return;
+
+  const language = document.documentElement.lang === "pt-BR" ? "pt" : "en";
+  const copy = translations[language];
+  if (command === "help") {
+    commandOutput.textContent = copy.commandHelp;
+    return;
+  }
+
+  const section = commandSections.get(command);
+  if (section) {
+    window.location.hash = section;
+    commandOutput.textContent = `${copy.commandOpened} ${command}.`;
+    return;
+  }
+
+  commandOutput.textContent = copy.commandUnknown;
+}
+
+document.querySelector("#command-form button").addEventListener("click", runCommand);
+commandInput.addEventListener("keydown", (event) => {
+  if (event.key === "Enter") {
+    event.preventDefault();
+    runCommand();
+  }
+});

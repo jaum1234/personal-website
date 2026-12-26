@@ -38,6 +38,24 @@
         <p class="command-guidance" data-i18n="commandGuidance">
           Dica: digite <code>help</code> no terminal interativo para ver os comandos disponíveis.
         </p>
+        <div class="command-form" id="command-form">
+          <label for="command-input" data-i18n="commandLabel">Comando</label>
+          <div class="command-entry">
+            <span aria-hidden="true">$</span>
+            <input
+              id="command-input"
+              name="command"
+              type="text"
+              autocomplete="off"
+              spellcheck="false"
+              aria-describedby="command-output"
+            />
+            <button type="button" data-i18n="runCommand">Executar</button>
+          </div>
+          <p id="command-output" class="command-output" aria-live="polite" data-i18n="commandInitial">
+            Digite help para ver os comandos disponíveis.
+          </p>
+        </div>
       </section>
       <section class="content-section" id="sobre">
         <p class="section-index" data-i18n="profileIndex">01 / PERFIL</p>

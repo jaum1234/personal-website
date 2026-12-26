@@ -16,7 +16,7 @@ The first slice installs the matching Playwright package and creates the tests. 
 - [x] **S3** Provide contact links and the no-JavaScript fallback - SITE-11, SITE-17
 - [x] **S4** Support accessible interaction and responsive presentation - SITE-06, SITE-07, SITE-08
 - [x] **S5** Switch between Portuguese and English - SITE-10
-- [ ] **S6** Provide the local command prompt - SITE-12, SITE-13, SITE-14, SITE-15, SITE-16
+- [x] **S6** Provide the local command prompt - SITE-12, SITE-13, SITE-14, SITE-15, SITE-16
 
 Each slice includes its own requirement-named tests and a local commit. The first slice also establishes the test infrastructure, verifies the project command, updates the Build line to run the full suite, and proves the thin end-to-end path.
 
@@ -24,4 +24,4 @@ Each slice includes its own requirement-named tests and a local commit. The firs
 
 **Settled mid-build:** none.
 **Dispatched:** none.
-**Walked:** none.
+**Walked:** Chromium at the local static server. Profile story: opened `/`, inspected About, Skills, Experience, Education and Contact. Navigation story: activated a section link with the keyboard and repeated at 320, 768 and 1440 CSS px; opened with JavaScript disabled and followed the Education link and GitHub contact link. Language/contact story: switched PT → EN → PT and checked translated sections, command guidance, and supplied contact destinations. Command story: submitted `help`, all five section commands, an unknown command, and whitespace-only input; verified command navigation and no request on submission.

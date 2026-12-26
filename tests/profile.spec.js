@@ -214,3 +214,79 @@ test("SITE-06 lets visitors switch languages with keyboard focus and visible foc
   await page.keyboard.press("Enter");
   await expect(page.locator("html")).toHaveAttribute("lang", "en");
 });
+
+test("SITE-06 lets visitors focus and submit the command input by keyboard", async ({ page }) => {
+  await page.goto("/");
+  const commandInput = page.getByRole("textbox", { name: "Comando" });
+  for (let tab = 0; tab < 10; tab += 1) {
+    await page.keyboard.press("Tab");
+  }
+  await expect(commandInput).toHaveCSS("outline-style", "solid");
+  await expect(commandInput).toBeFocused();
+  await page.keyboard.type("education");
+  await page.keyboard.press("Enter");
+  await expect(page).toHaveURL(/#formacao$/);
+  await expect(page.locator("#formacao")).toBeInViewport();
+});
+
+test("SITE-12 displays the available local commands when help is submitted", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("textbox", { name: "Comando" }).fill("help");
+  await page.getByRole("button", { name: "Executar" }).click();
+  await expect(page.locator("#command-output")).toHaveText(
+    "Comandos disponíveis: help, about, skills, experience, education, contact",
+  );
+});
+
+test("SITE-13 navigates to each corresponding section for supported commands", async ({ page }) => {
+  await page.goto("/");
+  const commandInput = page.getByRole("textbox", { name: "Comando" });
+  for (const [command, section] of [
+    ["about", "sobre"],
+    ["skills", "habilidades"],
+    ["experience", "experiencia"],
+    ["education", "formacao"],
+    ["contact", "contato"],
+  ]) {
+    await commandInput.fill(command);
+    await page.getByRole("button", { name: "Executar" }).click();
+    await expect(page).toHaveURL(new RegExp(`#${section}$`));
+    await expect(page.locator(`#${section}`)).toBeInViewport();
+  }
+});
+
+test("SITE-14 reports an unknown command and suggests help", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("textbox", { name: "Comando" }).fill("not-a-command");
+  await page.getByRole("button", { name: "Executar" }).click();
+  await expect(page.locator("#command-output")).toHaveText(
+    "Comando não reconhecido. Digite help para ver os comandos disponíveis.",
+  );
+});
+
+test("SITE-15 handles command text locally without a server request or command execution", async ({
+  page,
+}) => {
+  await page.goto("/");
+  let requestsAfterLoad = 0;
+  page.on("request", () => {
+    requestsAfterLoad += 1;
+  });
+  await page.getByRole("textbox", { name: "Comando" }).fill("about; alert('not local')");
+  await page.getByRole("button", { name: "Executar" }).click();
+  await expect(page.locator("#command-output")).toContainText("Comando não reconhecido");
+  expect(requestsAfterLoad).toBe(0);
+  await expect(page).toHaveURL(/\/$/);
+});
+
+test("SITE-16 leaves the current section unchanged for an empty command", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("textbox", { name: "Comando" }).fill("experience");
+  await page.getByRole("button", { name: "Executar" }).click();
+  await expect(page).toHaveURL(/#experiencia$/);
+  const output = await page.locator("#command-output").textContent();
+  await page.getByRole("textbox", { name: "Comando" }).fill("   ");
+  await page.keyboard.press("Enter");
+  await expect(page).toHaveURL(/#experiencia$/);
+  await expect(page.locator("#command-output")).toHaveText(output);
+});
