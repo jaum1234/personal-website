@@ -3,7 +3,8 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "test": "playwright test --reporter=list"
+    "test": "playwright test --reporter=list",
+    "test:docker": "docker run --rm --init --ipc=host --user \"$(id -u):$(id -g)\" -v \"$(pwd):/work\" -w /work mcr.microsoft.com/playwright:v1.66.1-noble ./node_modules/.bin/playwright test --reporter=list"
   },
   "devDependencies": {
     "@playwright/test": "1.66.1"

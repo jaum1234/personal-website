@@ -30,7 +30,7 @@ const translations = {
     skillsTitle: "Habilidades",
     skillsCopy: "Tecnologias e áreas de atuação",
     experienceTitle: "Experiência",
-    backendJunior: "Desenvolvedor Backend Júnior",
+    backendDeveloper: "Backend developer",
     currentDate: "out. de 2025 – atual",
     trustQueue:
       "Reorganizei o processamento de cerca de 400 tarefas enfileiradas: 34 filas passaram a 3 filas prioritárias e 1 fila FIFO.",
@@ -38,17 +38,11 @@ const translations = {
     trustMigration:
       "Atuei na migração de Lumen para Laravel 13 com PHP 8.5 e na criação de testes de contrato para APIs.",
     trustSdd: "Adoto desenvolvimento orientado a especificações com apoio de IA.",
-    junior: "Desenvolvedor Júnior",
-    juniorDate: "jun. de 2025 – set. de 2025",
-    juniorCopy: "Continuei minha trajetória na empresa como desenvolvedor júnior.",
-    trainee: "Desenvolvedor Trainee",
-    traineeDate: "dez. de 2023 – mai. de 2025",
+    studioDate: "fev. de 2023 – set. de 2025",
+    studioExperience: "Atuei no desenvolvimento backend ao longo da minha trajetória na empresa.",
     sqlReports: "Criei relatórios SQL que ficaram 10 vezes mais rápidos.",
     setupTime: "Reduzi em cerca de 99% o tempo de configuração de ambientes.",
     salesforce: "Trabalhei com integração à API do Salesforce.",
-    intern: "Estagiário",
-    internDate: "fev. de 2023 – nov. de 2023",
-    internCopy: "Iniciei minha experiência profissional na STUDIO VS como estagiário.",
     educationTitle: "Formação",
     degree: "Bacharelado em Sistemas de Informação",
     degreeDate: "jun. de 2021 – ago. de 2026",
@@ -96,7 +90,7 @@ const translations = {
     skillsTitle: "Skills",
     skillsCopy: "Technologies and areas of practice",
     experienceTitle: "Experience",
-    backendJunior: "Junior Backend Developer",
+    backendDeveloper: "Backend developer",
     currentDate: "Oct 2025 – present",
     trustQueue:
       "Reorganized processing for about 400 queued jobs: 34 queues became 3 priority queues and 1 FIFO queue.",
@@ -104,17 +98,11 @@ const translations = {
     trustMigration:
       "Worked on the migration from Lumen to Laravel 13 with PHP 8.5 and on API contract tests.",
     trustSdd: "Use AI-assisted, specification-driven development.",
-    junior: "Junior Developer",
-    juniorDate: "Jun 2025 – Sep 2025",
-    juniorCopy: "Continued my journey at the company as a junior developer.",
-    trainee: "Developer Trainee",
-    traineeDate: "Dec 2023 – May 2025",
+    studioDate: "Feb 2023 – Sep 2025",
+    studioExperience: "Worked in backend development throughout my time at the company.",
     sqlReports: "Created SQL reports that ran 10 times faster.",
     setupTime: "Reduced environment setup time by about 99%.",
     salesforce: "Worked with the Salesforce API integration.",
-    intern: "Intern",
-    internDate: "Feb 2023 – Nov 2023",
-    internCopy: "Started my professional experience at STUDIO VS as an intern.",
     educationTitle: "Education",
     degree: "Bachelor's degree in Information Systems",
     degreeDate: "Jun 2021 – Aug 2026",
@@ -240,7 +228,8 @@ document.querySelector("#terminal-form").addEventListener("submit", (event) => {
   event.preventDefault();
   const command = terminalInput.value.trim().toLowerCase();
   if (!command) return;
-  terminalEntries.push(command);
+  terminalTranscript.replaceChildren();
+  terminalEntries.splice(0, terminalEntries.length, command);
   terminalInput.value = "";
   renderTerminalTranscript();
 });

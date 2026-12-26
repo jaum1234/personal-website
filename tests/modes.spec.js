@@ -84,9 +84,28 @@ test("MODE-07 displays each translated profile section and working contact links
   await expect(transcript.getByRole("link", { name: "GitHub" })).toHaveAttribute(
     "href", "https://github.com/jaum1234",
   );
+  await input.fill("about");
+  await input.press("Enter");
   await terminal.getByRole("button", { name: "EN" }).click();
   await expect(transcript).toContainText("I'm João");
+  const englishInput = terminal.getByRole("textbox", { name: "Command" });
+  await englishInput.fill("education");
+  await englishInput.press("Enter");
   await expect(transcript).toContainText("Bachelor's degree in Information Systems");
+});
+
+test("MODE-11 clears the previous terminal output before showing the next result", async ({ page }) => {
+  await page.goto("/");
+  const input = page.getByLabel("Terminal").getByRole("textbox", { name: "Comando" });
+  const transcript = page.locator("#terminal-transcript");
+  await input.fill("about");
+  await input.press("Enter");
+  await expect(transcript).toContainText("Sou João");
+  await input.fill("skills");
+  await input.press("Enter");
+  await expect(transcript).toContainText("Laravel");
+  await expect(transcript).not.toContainText("Sou João");
+  await expect(transcript).not.toContainText("joão@portfolio:~$ about");
 });
 
 test("MODE-08 rejects unknown input locally without execution or requests", async ({ page }) => {

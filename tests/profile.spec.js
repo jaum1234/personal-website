@@ -55,7 +55,7 @@ test("SITE-03 presents supplied Oliveira Trust and STUDIO VS roles and accomplis
   const experience = page.locator("#experiencia");
   for (const detail of [
     "Oliveira Trust",
-    "Desenvolvedor Backend Júnior",
+    "Backend developer",
     "out. de 2025",
     "400 tarefas",
     "34 filas",
@@ -64,18 +64,16 @@ test("SITE-03 presents supplied Oliveira Trust and STUDIO VS roles and accomplis
     "Lumen para Laravel 13 com PHP 8.5",
     "testes de contrato para APIs",
     "desenvolvimento orientado a especificações com apoio de IA",
-    "Desenvolvedor Júnior",
-    "jun. de 2025 – set. de 2025",
-    "Desenvolvedor Trainee",
-    "dez. de 2023 – mai. de 2025",
+    "fev. de 2023 – set. de 2025",
+    "Atuei no desenvolvimento backend",
     "10 vezes mais rápidos",
     "cerca de 99%",
     "API do Salesforce",
-    "Estagiário",
-    "fev. de 2023 – nov. de 2023",
   ]) {
     await expect(experience).toContainText(detail);
   }
+  await expect(experience.locator(".experience-entry")).toHaveCount(2);
+  await expect(experience).not.toContainText(/Júnior|Trainee|Estagiário/);
 });
 
 test("SITE-18 presents the supplied Information Systems degree and dates", async ({ page }) => {
@@ -209,7 +207,7 @@ test("SITE-10 switches profile content, guidance, and contact labels between Eng
     await expect(page.getByRole("navigation").getByRole("link", { name: section })).toBeVisible();
   }
   await expect(page.locator("#sobre")).toContainText("I'm João, a backend developer");
-  await expect(page.locator("#experiencia")).toContainText("Junior Backend Developer");
+  await expect(page.locator("#experiencia")).toContainText("Backend developer");
   await expect(page.locator("#formacao")).toContainText("Bachelor's degree in Information Systems");
   await expect(page.locator(".command-guidance")).toContainText("type help");
   await expect(page.locator("#contato")).toContainText("Get in touch or find my work");
