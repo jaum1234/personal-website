@@ -14,17 +14,11 @@ interactive terminal-style experience. Playwright tests live in `tests/`;
 - Run the staged pre-commit checks: `npm run check:precommit`.
 - Run the SEO audit against a running local server: `npm run audit:seo`.
 
-# Commit conventions
+# Commits
 
-The `.githooks/commit-msg` hook runs `scripts/check-commit-message.js`. Commit
-titles must use `feat` or `fix`, with an optional scope and breaking-change
-marker: `feat(scope)!: description`. The description must start with a letter;
-the hook normalizes the type and the description's first letter to lowercase.
-Examples: `feat: add contact link`, `fix(nav): correct focus`, and
-`feat!: change navigation`.
+The `.githooks/commit-msg` hook runs `scripts/check-commit-message.js`. 
 
-A `BREAKING CHANGE:` or `BREAKING-CHANGE:` footer requires `!` after the type
-or scope. Install the hooks with `npm run hooks:install`.
+Install the hooks with `npm run hooks:install`.
 
 # Development philosophy
 
