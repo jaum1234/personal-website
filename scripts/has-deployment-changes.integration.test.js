@@ -4,6 +4,19 @@ const fs = require("node:fs");
 const path = require("node:path");
 const { root, run, git, fixture } = require("../test-support/git-fixture");
 
+test("fixture subprocesses ignore inherited Git repository paths", (t) => {
+  const { repo } = fixture(t);
+  const result = run(repo, "git", ["rev-parse", "--absolute-git-dir"], {
+    env: {
+      GIT_DIR: path.join(root, ".git"),
+      GIT_WORK_TREE: root,
+      GIT_INDEX_FILE: path.join(root, ".git", "index"),
+    },
+  });
+  assert.equal(result.status, 0, result.stderr);
+  assert.equal(result.stdout.trim(), path.join(repo, ".git"));
+});
+
 test("deployment change detection compares the entire push for relevant paths", (t) => {
   const { repo } = fixture(t);
   const script = path.join(root, "scripts/has-deployment-changes.sh");

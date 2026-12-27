@@ -8,7 +8,16 @@ const root = path.resolve(__dirname, "..");
 
 function run(cwd, command, args, options = {}) {
   const env = { ...process.env, ...options.env };
-  delete env.GIT_INDEX_FILE;
+  // Git hooks inherit repository-local variables; fixtures need their own repositories.
+  for (const name of [
+    "GIT_ALTERNATE_OBJECT_DIRECTORIES", "GIT_CONFIG", "GIT_CONFIG_PARAMETERS",
+    "GIT_CONFIG_COUNT", "GIT_OBJECT_DIRECTORY", "GIT_DIR", "GIT_WORK_TREE",
+    "GIT_IMPLICIT_WORK_TREE", "GIT_GRAFT_FILE", "GIT_INDEX_FILE",
+    "GIT_NO_REPLACE_OBJECTS", "GIT_REPLACE_REF_BASE", "GIT_PREFIX",
+    "GIT_SHALLOW_FILE", "GIT_COMMON_DIR",
+  ]) {
+    delete env[name];
+  }
   const result = spawnSync(command, args, { cwd, encoding: "utf8", ...options, env });
   if (result.error) throw result.error;
   return result;
