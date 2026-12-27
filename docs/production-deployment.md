@@ -8,6 +8,14 @@ pass, checks out that run's exact
 `github.sha`, and builds and deploys the prebuilt production artifact with the
 Vercel CLI. There is no Deploy Hook.
 
+If an eligible run fails its checks or deployment, rerun the failed workflow
+after correcting the cause. A later push that only changes unrelated files
+does not retry the deployment. If newer deployment changes have reached
+`master`, rerun the workflow for the latest eligible push instead.
+Change detection fails closed if the previous push SHA cannot be fetched,
+which can happen after a force push; restore access to that commit before
+rerunning the workflow.
+
 ## Configure Vercel
 
 1. In Vercel, configure `master` as the project's production branch.

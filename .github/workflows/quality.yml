@@ -19,6 +19,9 @@ jobs:
           BEFORE_SHA: ${{ github.event.before }}
           AFTER_SHA: ${{ github.sha }}
         run: |
+          if [ "$BEFORE_SHA" != "0000000000000000000000000000000000000000" ] && ! git cat-file -e "$BEFORE_SHA^{commit}" 2>/dev/null; then
+            git fetch origin "$BEFORE_SHA"
+          fi
           changed=$(sh ./scripts/has-deployment-changes.sh "$BEFORE_SHA" "$AFTER_SHA")
           echo "changed=$changed" >> "$GITHUB_OUTPUT"
 
