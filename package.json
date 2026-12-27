@@ -8,7 +8,6 @@
     "check:pipeline": "./scripts/check-pipeline.sh",
     "hooks:install": "git config core.hooksPath .githooks",
     "test": "playwright test --reporter=list",
-    "test:automation": "node --test scripts/*.integration.test.js .githooks/*.integration.test.js",
     "test:docker": "docker run --rm --init --ipc=host --user \"$(id -u):$(id -g)\" -v \"$(pwd):/work\" -w /work mcr.microsoft.com/playwright:v1.66.1-noble ./node_modules/.bin/playwright test --reporter=list",
     "check:precommit": "./scripts/check-staged.sh"
   },

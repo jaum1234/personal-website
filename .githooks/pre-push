@@ -45,14 +45,33 @@ if ! npm ci --ignore-scripts; then
   exit 1
 fi
 
-if ! npm run test:docker; then
-  printf '%s\n' 'Push blocked: Playwright tests failed. Fix the error above and retry.' >&2
-  exit 1
+if git -C "$repo" diff --quiet "$remote" "$head" -- \
+  src/ e2e/ server.js playwright.config.js test-support/ package.json package-lock.json; then
+  printf '%s\n' 'Skipping local Playwright tests: browser test inputs are unchanged.'
+else
+  diff_status=$?
+  if [ "$diff_status" -ne 1 ]; then
+    printf '%s\n' 'Push blocked: could not determine whether browser test inputs changed.' >&2
+    exit 1
+  fi
+  if ! npm run test:docker; then
+    printf '%s\n' 'Push blocked: Playwright tests failed. Fix the error above and retry.' >&2
+    exit 1
+  fi
 fi
 
-if ! npm run audit:seo:docker; then
-  printf '%s\n' 'Push blocked: Lighthouse SEO audit failed. Fix the audit or its environment and retry the push.' >&2
-  exit 1
+if git -C "$repo" diff --quiet "$remote" "$head" -- src/index.html src/script.js; then
+  printf '%s\n' 'Skipping local Lighthouse SEO audit: src/index.html and src/script.js are unchanged.'
+else
+  diff_status=$?
+  if [ "$diff_status" -ne 1 ]; then
+    printf '%s\n' 'Push blocked: could not determine whether SEO-related files changed.' >&2
+    exit 1
+  fi
+  if ! npm run audit:seo:docker; then
+    printf '%s\n' 'Push blocked: Lighthouse SEO audit failed. Fix the audit or its environment and retry the push.' >&2
+    exit 1
+  fi
 fi
 
 cd "$repo"

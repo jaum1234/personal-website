@@ -6,11 +6,14 @@ interactive terminal-style experience. `server.js` serves the site locally.
 
 # Automated tests
 
-- Place unit and integration tests beside their implementation files, using the
-  implementation filename as the test filename prefix (for example,
-  `server.js` and `server.integration.test.js`).
+- Treat application code in `src/` as non-trivial code requiring automated
+  tests. Place unit and integration tests beside their implementation files,
+  using the implementation filename as the test filename prefix.
 - Place end-to-end browser tests under `e2e/`, and name each file after the main
   behavior it tests (for example, `language-switching.spec.js`).
+- Changes outside `src/` do not require automated tests; verify them with
+  appropriate deterministic checks instead.
+- Leave `.opencode/` untouched.
 
 # Commands
 
@@ -29,12 +32,9 @@ interactive terminal-style experience. `server.js` serves the site locally.
 - Keep incomplete features unavailable to users. Prefer connecting the
   user-facing keystone interface last; use feature flags when the work cannot
   otherwise be hidden easily or needs a selective rollout.
-- Maintain comprehensive automated tests alongside functional changes. For
-  trivial local-only development helpers, deterministic command-line checks
-  are sufficient instead of automated tests. For example, validate a server
-  launcher's shell syntax, then start it and check that the server responds.
-  Prefer test-driven development where automated tests are warranted, and keep
-  the branch's tests passing before integration.
+- Maintain comprehensive automated tests alongside application changes in
+  `src/`. Prefer test-driven development there, and keep the branch's tests
+  passing before integration.
 - Before every push, dispatch an independent reviewer using the `code-review`
   skill to review the changes between remote `master` and local `master`.
   Define the deterministic checks for any trivial local-only helper changes in

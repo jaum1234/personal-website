@@ -23,8 +23,7 @@ contact information.
 - **Local development:** a small Node.js HTTP server serves the site.
 - **Automated testing:** Playwright end-to-end tests cover navigation, terminal
   commands, language switching, display modes, responsive behavior, and
-  accessibility-related interactions. Node.js tests cover server and
-  automation behavior.
+  accessibility-related interactions.
 - **Quality gates:** Docker provides a consistent environment for browser
   tests and Lighthouse SEO audits. Git hooks can check the staged snapshot
   before a commit.
@@ -71,3 +70,9 @@ isn't detected automatically.
 To install the local Git hooks, run `npm run hooks:install`. The pre-commit
 checks can also be run manually with `npm run check:precommit`; they check the
 staged snapshot using Docker.
+
+The pre-push hook runs Playwright when the committed changes being pushed
+modify `src/`, `e2e/`, `server.js`, `playwright.config.js`, `test-support/`,
+`package.json`, or `package-lock.json`. It runs the Lighthouse SEO audit when
+those changes modify `src/index.html` or `src/script.js`. CI runs both checks
+on every push and pull request regardless of which files changed.
