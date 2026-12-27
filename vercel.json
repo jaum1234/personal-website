@@ -1,4 +1,5 @@
 {
+  "outputDirectory": "src",
   "git": {
     "deploymentEnabled": {
       "master": false

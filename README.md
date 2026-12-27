@@ -11,7 +11,7 @@ npm ci
 Install Chrome or Chromium, then start the static server in one terminal:
 
 ```sh
-python3 -m http.server 8000
+./start-server.sh
 ```
 
 In another terminal, run:
