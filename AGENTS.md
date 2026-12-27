@@ -14,12 +14,20 @@ interactive terminal-style experience. Playwright tests live in `tests/`;
 - Run the SEO audit against a running local server: `npm run audit:seo`.
 - Install git hooks: `npm run hooks:install`.
 
-# Development philosophy
+# Continuous integration
 
-For every feature, enhancement or bug fix, PLAN -> IMPLEMENT -> VERIFY -> REVIEW;
-commit all code by the end. IMPLEMENT and VERIFY require independent GPT Luna 6
-subagents; the author must not verify their own code. REVIEW requires an
-independent GPT-6.1 Terra subagent who did not author the code.
+- Integrate worthwhile increments into the mainline frequently, while the branch
+  is healthy; do not wait for the entire feature to be complete.
+- Keep incomplete features unavailable to users. Prefer connecting the
+  user-facing keystone interface last; use feature flags when the work cannot
+  otherwise be hidden easily or needs a selective rollout.
+- Maintain comprehensive automated tests alongside functional changes. Prefer
+  test-driven development and keep the branch's tests passing before integration.
+- Before every push, dispatch an independent reviewer using the `code-review`
+  skill to review the changes between remote `master` and local `master`.
+  Complete the review before pushing.
+
+# Review tracking
 
 Review `git diff <reference> HEAD`, where `<reference>` is the full hash in
 the tracked root file `.last-reviewed-commit`, or the first repository commit
@@ -27,10 +35,4 @@ the tracked root file `.last-reviewed-commit`, or the first repository commit
 does not exist. After each review, record the full hash of the reviewed `HEAD`
 in `.last-reviewed-commit` and commit the update. Record the reviewed commit,
 not the subsequent commit recording its hash.
-
-## Test retention
-
-Follow [`docs/test-retention.md`](docs/test-retention.md) when deciding which
-tests to retain. Never delete tests without first presenting the candidates to
-the user and getting their decision, including temporary or newly added tests.
 
