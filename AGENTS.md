@@ -34,3 +34,9 @@ in `.last-reviewed-commit` and commit that update. Record the reviewed
 commit, not the later commit that records the hash, so future reviews can
 include any changes made after the review.
 
+## Test retention
+
+Follow [`docs/test-retention.md`](docs/test-retention.md) when deciding which
+tests to retain. Never delete tests without first presenting the candidates to
+the user and getting their decision, including temporary or newly added tests.
+
