@@ -40,7 +40,7 @@ test("deployment change detection compares the entire push for relevant paths", 
   git(repo, "commit", "-m", "fix: remove application.");
   assert.equal(check("HEAD^", "HEAD"), "true");
   fs.mkdirSync(path.join(repo, ".github", "workflows"), { recursive: true });
-  fs.writeFileSync(path.join(repo, ".github", "workflows", "quality.yml"), "name: quality\n");
+  fs.writeFileSync(path.join(repo, ".github", "workflows", "ci.yml"), "name: CI\n");
   git(repo, "add", ".github/workflows");
   git(repo, "commit", "-m", "fix: add workflow.");
   assert.equal(check("HEAD^", "HEAD"), "false");

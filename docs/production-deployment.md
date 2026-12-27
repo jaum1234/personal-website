@@ -1,7 +1,7 @@
 # Production deployment
 
 Production is deployed to <https://www.jotacoura.app/> by the `deploy-to-production`
-job in `.github/workflows/quality.yml`. Automatic Vercel Git deployments are
+job in `.github/workflows/ci.yml`. Automatic Vercel Git deployments are
 disabled for `master` in `vercel.json`. On a push to `master` that changes
 `src/` or `vercel.json`, the job waits for both Playwright and Lighthouse to
 pass, checks out that run's exact
