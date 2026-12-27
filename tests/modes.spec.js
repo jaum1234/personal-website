@@ -123,6 +123,24 @@ test("MODE-07 displays each translated profile section and working contact links
   await expect(transcript).toContainText("Bachelor's degree in Information Systems");
 });
 
+test("contract testing skill follows language changes in web and terminal", async ({ page }) => {
+  await page.goto("/");
+  const terminal = page.getByLabel("Terminal");
+  const input = terminal.getByRole("textbox", { name: "Comando" });
+  const transcript = page.locator("#terminal-transcript");
+  await input.fill("skills");
+  await input.press("Enter");
+  await expect(transcript.getByText("Testes de contrato", { exact: true })).toBeVisible();
+  await terminal.getByRole("button", { name: "EN" }).click();
+  await expect(transcript.getByText("Contract testing", { exact: true })).toBeVisible();
+  await expect(transcript.getByText("Testes de contrato", { exact: true })).toHaveCount(0);
+  await terminal.getByRole("button", { name: "Web mode" }).click();
+  const skills = page.locator("#habilidades");
+  await expect(skills.getByText("Contract testing", { exact: true })).toBeVisible();
+  await page.locator(".site-header").getByRole("button", { name: "PT" }).click();
+  await expect(skills.getByText("Testes de contrato", { exact: true })).toBeVisible();
+});
+
 test("MODE-11 clears the previous terminal output before showing the next result", async ({ page }) => {
   await page.goto("/");
   const input = page.getByLabel("Terminal").getByRole("textbox", { name: "Comando" });

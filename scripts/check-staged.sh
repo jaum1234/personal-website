@@ -14,7 +14,7 @@ if node -e '
 fi
 
 tree=$(git write-tree)
-tmp=$(mktemp -d "${TMPDIR:-/tmp/opencode}/personal-website-precommit.XXXXXX")
+tmp=$(mktemp -d "${TMPDIR:-/tmp}/personal-website-precommit.XXXXXX")
 trap 'rm -rf "$tmp"' EXIT HUP INT TERM
 
 # Export the index tree, not the working tree: unstaged edits cannot affect checks.

@@ -11,9 +11,9 @@ When the user asks to commit, create the commit; do not stop after drafting its 
 
 ## Required References
 
-**REQUIRED:** Read [Conventional Commits](~/.agents/skills/committing/references/conventional-commits.md) before writing a commit message.
+**REQUIRED:** Read [Conventional Commits](references/conventional-commits.md) before writing a commit message.
 
-**REQUIRED:** Read [Commit title and body](~/.agents/skills/committing/references/commit-description.md) before writing a commit or pull-request description.
+**REQUIRED:** Read [Commit title and body](references/commit-description.md) before writing a commit or pull-request description.
 
 ## Commit Only Authorized Changes
 

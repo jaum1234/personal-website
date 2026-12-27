@@ -55,7 +55,7 @@ None - the interface uses local browser functionality and existing visitor-initi
 2. **MODE-02** WHEN a visitor activates the explicit mode switch THEN the website SHALL show the other mode.
 3. **MODE-03** WHEN a visitor returns with a previously saved mode THEN the website SHALL show that mode.
 4. **MODE-04** IF browser storage is unavailable THEN the website SHALL allow mode switching for the current visit.
-5. **MODE-05** WHILE web mode is active the website SHALL retain the existing portfolio layout and section navigation.
+5. **MODE-05** WHILE web mode is active the website SHALL retain the portfolio layout and section navigation, while hiding the command guidance and command controls.
 
 ### P1: Explore through the terminal
 

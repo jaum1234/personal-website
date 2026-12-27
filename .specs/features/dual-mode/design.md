@@ -25,7 +25,7 @@ flowchart TD
 | --- | --- | --- |
 | Portfolio sections and contact links | `index.html` | Canonical source for terminal output and no-JavaScript fallback. |
 | Language selection | `script.js` | Translate both modes and refresh transcript content from the current language. |
-| Command map | `script.js` | Reuse its predefined section mapping; retain web command behavior. |
+| Command map | `script.js` | Reuse its predefined section mapping for terminal commands. |
 | Responsive and motion rules | `styles.css` | Extend to terminal and mode controls. |
 | Browser tests | `tests/profile.spec.js` | Preserve existing web-mode coverage with explicit setup; add terminal-mode coverage. |
 
@@ -36,7 +36,7 @@ flowchart TD
 - `styles.css`: terminal-inspired responsive presentation and visible keyboard focus, preserving web styles and reduced motion.
 - `tests/`: Playwright exercises both modes, storage failures, translations, command safety, accessibility-related interactions, and the no-JavaScript path.
 
-In terminal mode, hide the web header, main content and footer; provide terminal-local PT/EN controls synchronized by the existing language selection logic. In web mode retain its existing header and language controls. Each mode has an explicit switch. After switching to terminal mode, focus its command input; after switching to web mode, focus its mode-switch button. Initial page load does not move focus.
+In terminal mode, hide the web header, main content and footer; provide terminal-local PT/EN controls synchronized by the existing language selection logic. In web mode retain its existing header and language controls, but hide command guidance and command controls. Each mode has an explicit switch. After switching to terminal mode, focus its command input; after switching to web mode, focus its mode-switch button. Initial page load does not move focus.
 
 ## Data Models
 
