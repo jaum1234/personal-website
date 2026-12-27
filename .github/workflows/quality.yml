@@ -62,13 +62,15 @@ jobs:
         uses: actions/checkout@v4
         with:
           ref: ${{ github.sha }}
-      - name: Ensure master still points to the tested commit
+          fetch-depth: 0
+      - name: Ensure master has no newer deployment changes
         env:
           TESTED_SHA: ${{ github.sha }}
         run: |
-          remote_sha="$(git ls-remote https://github.com/${GITHUB_REPOSITORY}.git refs/heads/master | cut -f1)"
-          if [ "$remote_sha" != "$TESTED_SHA" ]; then
-            echo "Skipping deployment: master advanced beyond tested commit $TESTED_SHA."
+          git fetch origin master
+          changed=$(sh ./scripts/has-deployment-changes.sh "$TESTED_SHA" FETCH_HEAD)
+          if [ "$changed" = true ]; then
+            echo "Skipping deployment: master has deployment changes beyond tested commit $TESTED_SHA."
             exit 1
           fi
       - name: Install Vercel CLI

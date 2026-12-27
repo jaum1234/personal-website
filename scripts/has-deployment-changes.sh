@@ -10,7 +10,7 @@ case "$before" in
   *) before=$(git hash-object -t tree /dev/null) ;;
 esac
 
-if git diff --quiet --no-renames "$before" "$after" -- src/ vercel.json .github/workflows/; then
+if git diff --quiet --no-renames "$before" "$after" -- src/ vercel.json; then
   echo false
 else
   status=$?

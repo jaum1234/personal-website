@@ -84,6 +84,7 @@ test("deployment change detection compares the entire push for relevant paths", 
   git(repo, "add", "README.md");
   git(repo, "commit", "-m", "fix: update readme.");
   assert.equal(check(docs, git(repo, "rev-parse", "HEAD")), "true");
+  assert.equal(check(app, git(repo, "rev-parse", "HEAD")), "false");
   assert.equal(check("0000000000000000000000000000000000000000", app), "true");
 
   fs.writeFileSync(path.join(repo, "vercel.json"), "{}\n");
@@ -97,7 +98,7 @@ test("deployment change detection compares the entire push for relevant paths", 
   fs.writeFileSync(path.join(repo, ".github", "workflows", "quality.yml"), "name: quality\n");
   git(repo, "add", ".github/workflows");
   git(repo, "commit", "-m", "fix: add workflow.");
-  assert.equal(check("HEAD^", "HEAD"), "true");
+  assert.equal(check("HEAD^", "HEAD"), "false");
   assert.notEqual(run(repo, "sh", [script, "invalid-ref", "HEAD"]).status, 0);
 });
 

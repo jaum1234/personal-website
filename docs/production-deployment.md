@@ -2,8 +2,9 @@
 
 Production is deployed to <https://www.jotacoura.app/> by the `deploy-to-production`
 job in `.github/workflows/quality.yml`. Automatic Vercel Git deployments are
-disabled for `master` in `vercel.json`. On a push to `master`, the job waits for
-both Playwright and Lighthouse to pass, checks out that run's exact
+disabled for `master` in `vercel.json`. On a push to `master` that changes
+`src/` or `vercel.json`, the job waits for both Playwright and Lighthouse to
+pass, checks out that run's exact
 `github.sha`, and builds and deploys the prebuilt production artifact with the
 Vercel CLI. There is no Deploy Hook.
 
@@ -29,8 +30,10 @@ completed successfully; it is not an independent runtime health check of the
 site.
 
 The job uses a shared GitHub Actions concurrency group without canceling an
-active deployment, and checks immediately before building that remote `master`
-still equals the tested SHA. This skips runs already stale at that check and
+active deployment, and checks immediately before building whether remote
+`master` has newer changes to `src/` or `vercel.json`. A later documentation-only
+or workflow-only push does not block deployment. This skips runs with newer
+deployment changes at that check and
 serializes deployment jobs to reduce the chance of an older deployment
 overwriting a newer one. GitHub does not guarantee ordering among jobs waiting
 for the same concurrency group, and `master` can advance after the check. In
