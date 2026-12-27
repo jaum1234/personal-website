@@ -21,6 +21,10 @@ The current context window is the files discussed, inspected, or changed in this
 
 Before committing, inspect `git diff --cached --name-only`. Unrelated files stay unstaged unless the user explicitly asks to include them. A parent agent may commit its subagents changes when those changes are in the current context.
 
+## Keep CLs Reviewable
+
+Usually separate refactorings from feature changes or bug fixes when they can stand alone—for example, move or rename a class separately from fixing its bug. This makes each CL easier for reviewers to understand. Related test code must always be committed in the same commit as its production code.
+
 ## Amend Safely
 
 Before `git commit --amend`, refresh and check every configured remote: `git fetch --all --prune`, then `git branch -r --contains HEAD`. If the target commit is reachable from any remote branch, do not amend it; create a new commit. If the remote check cannot complete, do not amend—ask the user or create a new commit when that is appropriate.
