@@ -7,7 +7,9 @@ const { spawnSync } = require("node:child_process");
 const root = path.resolve(__dirname, "..");
 
 function run(cwd, command, args, options = {}) {
-  const result = spawnSync(command, args, { cwd, encoding: "utf8", ...options });
+  const env = { ...process.env, ...options.env };
+  delete env.GIT_INDEX_FILE;
+  const result = spawnSync(command, args, { cwd, encoding: "utf8", ...options, env });
   if (result.error) throw result.error;
   return result;
 }
