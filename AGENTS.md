@@ -2,9 +2,15 @@
 
 João Coura's personal portfolio is a static website built with HTML, CSS, and
 vanilla JavaScript. It supports Portuguese and English and includes an
-interactive terminal-style experience. Browser tests live in `e2e/`; unit and
-integration tests live beside the implementation they exercise. `server.js`
-serves the site locally.
+interactive terminal-style experience. `server.js` serves the site locally.
+
+# Automated tests
+
+- Place unit and integration tests beside their implementation files, using the
+  implementation filename as the test filename prefix (for example,
+  `server.js` and `server.integration.test.js`).
+- Place end-to-end browser tests under `e2e/`, and name each file after the main
+  behavior it tests (for example, `language-switching.spec.js`).
 
 # Commands
 
