@@ -1,7 +1,7 @@
 #!/bin/sh
 set -eu
 
-url=${SEO_URL:-http://localhost:8000/}
+url=${SEO_URL:-http://127.0.0.1:4173/}
 html_path=${SEO_HTML_PATH:-./lighthouse-seo.html}
 json_path=${SEO_JSON_PATH:-/tmp/lighthouse-seo.json}
 chrome_flags=${SEO_CHROME_FLAGS:---headless}

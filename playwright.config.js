@@ -8,7 +8,7 @@ module.exports = defineConfig({
     browserName: "chromium",
   },
   webServer: {
-    command: "node server.js",
+    command: "./start-server.sh",
     url: "http://127.0.0.1:4173",
     reuseExistingServer: !process.env.CI,
   },
