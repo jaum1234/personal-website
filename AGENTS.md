@@ -25,7 +25,8 @@ interactive terminal-style experience. Playwright tests live in `tests/`;
   test-driven development and keep the branch's tests passing before integration.
 - Before every push, dispatch an independent reviewer using the `code-review`
   skill to review the changes between remote `master` and local `master`.
-  Complete the review before pushing.
+  Fix every concern identified by the review and verify the fixes before pushing.
+  A push is blocked while any review concern remains unresolved.
 
 # Review tracking
 

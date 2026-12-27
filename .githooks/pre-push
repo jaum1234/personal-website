@@ -45,32 +45,8 @@ if ! npm ci --ignore-scripts; then
   exit 1
 fi
 
-if ! node - "$repo" <<'NODE'
-const { execFileSync, spawnSync } = require("node:child_process");
-let files;
-try {
-  const output = execFileSync("git", [
-    "-C", process.argv[2], "diff", "--name-only", "-z", "--diff-filter=ACMRT",
-    "origin/master", "master", "--", ":(glob)tests/**/*.spec.js"
-  ]);
-  files = new TextDecoder("utf-8", { fatal: true }).decode(output).split("\0").filter(Boolean);
-} catch {
-  console.error("Cannot determine changed tests or decode their filenames as UTF-8. Fetch origin and check test filenames.");
-  process.exit(1);
-}
-if (files.length === 0) {
-  console.log("No changed Playwright test files; skipping Playwright.");
-} else {
-  const patterns = files.map(file =>
-    "^/work/" + file.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "$"
-  );
-  const result = spawnSync("npm", ["run", "test:docker", "--", ...patterns], { stdio: "inherit" });
-  if (result.error) console.error(result.error.message);
-  if (result.status !== 0) process.exit(1);
-}
-NODE
-then
-  printf '%s\n' 'Push blocked: changed Playwright tests could not be determined or failed. Fix the error above and retry.' >&2
+if ! npm run test:docker; then
+  printf '%s\n' 'Push blocked: Playwright tests failed. Fix the error above and retry.' >&2
   exit 1
 fi
 
@@ -86,5 +62,10 @@ previous=$(git rev-parse --verify 'HEAD^' 2>/dev/null || :)
 
 if [ -z "$previous" ] || [ "$reviewed" != "$previous" ] || [ "$working_reviewed" != "$previous" ]; then
   printf '%s\n' 'Push blocked: dispatch code-review before pushing the code.' >&2
+  exit 1
+fi
+
+if ! git diff --quiet "$previous" "$head" -- . ':(exclude).last-reviewed-commit'; then
+  printf '%s\n' 'Push blocked: the review marker commit must not contain other changes.' >&2
   exit 1
 fi

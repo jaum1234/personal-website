@@ -19,7 +19,7 @@ printf '%s\n' "$reviewed_head" > .last-reviewed-commit
 
 if ! git diff --quiet -- .last-reviewed-commit; then
   git add -- .last-reviewed-commit
-  git commit --only -m "Update last reviewed commit" -- .last-reviewed-commit
+  git commit --only -m "fix(review): record reviewed commit." -- .last-reviewed-commit
 fi
 
 # Complete the independent code-review required by AGENTS.md before running.
