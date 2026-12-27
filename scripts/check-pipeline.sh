@@ -3,7 +3,7 @@ set -eu
 
 npm ci --ignore-scripts
 printf '%s\n' 'Automation boundary tests'
-node --test tests/automation.test.js
+npm run test:automation
 printf '%s\n' 'Pipeline checks 1/2: Playwright'
 npm run test:docker
 
