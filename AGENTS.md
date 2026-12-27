@@ -23,12 +23,20 @@ serves the site locally.
 - Keep incomplete features unavailable to users. Prefer connecting the
   user-facing keystone interface last; use feature flags when the work cannot
   otherwise be hidden easily or needs a selective rollout.
-- Maintain comprehensive automated tests alongside functional changes. Prefer
-  test-driven development and keep the branch's tests passing before integration.
+- Maintain comprehensive automated tests alongside functional changes. For
+  trivial local-only development helpers, deterministic command-line checks
+  are sufficient instead of automated tests. For example, validate a server
+  launcher's shell syntax, then start it and check that the server responds.
+  Prefer test-driven development where automated tests are warranted, and keep
+  the branch's tests passing before integration.
 - Before every push, dispatch an independent reviewer using the `code-review`
   skill to review the changes between remote `master` and local `master`.
+  Define the deterministic checks for any trivial local-only helper changes in
+  the review request; the review subagent must run them and report their results.
   Fix every concern identified by the review and verify the fixes before pushing.
   A push is blocked while any review concern remains unresolved.
+  For trivial local-only helper changes, commit and push after the review passes
+  and the checks succeed, without waiting for further user approval.
 
 # Review tracking
 
