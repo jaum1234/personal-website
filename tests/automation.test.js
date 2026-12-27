@@ -72,6 +72,7 @@ test("push rejects changes added to the review marker commit", (t) => {
 
   const push = run(repo, "git", ["push", "origin", "master"]);
   assert.notEqual(push.status, 0, "push accepted changes outside the recorded review");
+  assert.match(push.stderr, /review marker commit must not contain other changes/);
 });
 
 test("review helper records the reviewed commit and pushes it", (t) => {
@@ -86,8 +87,10 @@ test("review helper records the reviewed commit and pushes it", (t) => {
   assert.equal(git(remote, "show", "master:.last-reviewed-commit"), reviewed);
 });
 
-test("push rejects an application change when Playwright fails", (t) => {
-  const { repo } = fixture(t, { playwright: "node -e \"process.exit(1)\"" });
+test("push rejects an application change when the unfiltered Playwright suite fails", (t) => {
+  const { repo } = fixture(t, {
+    playwright: "node -e \"process.exit(process.argv.length > 1 ? 0 : 1)\"",
+  });
   fs.writeFileSync(path.join(repo, "index.html"), "changed application\n");
   git(repo, "add", "index.html");
   git(repo, "commit", "-m", "fix: change application.");
