@@ -7,9 +7,11 @@ if node -e '
   const { execFileSync } = require("node:child_process");
   const files = execFileSync("git", ["-C", process.env.PRECOMMIT_REPO, "diff", "--cached", "--no-renames", "--name-only", "-z"])
     .toString().split("\0").filter(Boolean);
-  process.exit(files.length > 0 && files.every(file => file.split("/").pop() === "AGENTS.md") ? 0 : 1);
+  const isExempt = file =>
+    file.split("/").pop() === "AGENTS.md" || file.startsWith(".opencode/");
+  process.exit(files.length > 0 && files.every(isExempt) ? 0 : 1);
 '; then
-  printf '%s\n' 'Skipping Playwright and Lighthouse: only AGENTS.md files changed.'
+  printf '%s\n' 'Skipping Playwright and Lighthouse: only AGENTS.md and/or root .opencode/ files changed.'
   exit 0
 fi
 
