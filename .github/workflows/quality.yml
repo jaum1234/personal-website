@@ -1,10 +1,27 @@
-name: Production
+name: CI
 
 on:
   push:
   pull_request:
 
 jobs:
+  deployment-changes:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/master'
+    runs-on: ubuntu-latest
+    outputs:
+      changed: ${{ steps.changes.outputs.changed }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - id: changes
+        env:
+          BEFORE_SHA: ${{ github.event.before }}
+          AFTER_SHA: ${{ github.sha }}
+        run: |
+          changed=$(sh ./scripts/has-deployment-changes.sh "$BEFORE_SHA" "$AFTER_SHA")
+          echo "changed=$changed" >> "$GITHUB_OUTPUT"
+
   run-playwright:
     runs-on: ubuntu-latest
     steps:
@@ -34,8 +51,8 @@ jobs:
         run: npm run audit:seo:docker
 
   deploy-to-production:
-    needs: [run-playwright, run-lighthouse]
-    if: github.event_name == 'push' && github.ref == 'refs/heads/master'
+    needs: [run-playwright, run-lighthouse, deployment-changes]
+    if: github.event_name == 'push' && github.ref == 'refs/heads/master' && needs.deployment-changes.outputs.changed == 'true'
     concurrency:
       group: production-deployment
       cancel-in-progress: false

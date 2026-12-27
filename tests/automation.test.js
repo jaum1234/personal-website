@@ -59,6 +59,48 @@ function fixture(t, {
   return { repo, remote };
 }
 
+test("deployment change detection compares the entire push for relevant paths", (t) => {
+  const { repo } = fixture(t);
+  const script = path.join(root, "scripts/has-deployment-changes.sh");
+  const before = git(repo, "rev-parse", "HEAD");
+  const check = (base, head) => {
+    const result = run(repo, "sh", [script, base, head]);
+    assert.equal(result.status, 0, result.stderr);
+    return result.stdout.trim();
+  };
+
+  fs.writeFileSync(path.join(repo, "README.md"), "documentation\n");
+  git(repo, "add", "README.md");
+  git(repo, "commit", "-m", "fix: add readme.");
+  const docs = git(repo, "rev-parse", "HEAD");
+  assert.equal(check(before, docs), "false");
+
+  fs.mkdirSync(path.join(repo, "src"));
+  fs.writeFileSync(path.join(repo, "src", "app.js"), "application\n");
+  git(repo, "add", "src");
+  git(repo, "commit", "-m", "feat: add application.");
+  const app = git(repo, "rev-parse", "HEAD");
+  fs.writeFileSync(path.join(repo, "README.md"), "more documentation\n");
+  git(repo, "add", "README.md");
+  git(repo, "commit", "-m", "fix: update readme.");
+  assert.equal(check(docs, git(repo, "rev-parse", "HEAD")), "true");
+  assert.equal(check("0000000000000000000000000000000000000000", app), "true");
+
+  fs.writeFileSync(path.join(repo, "vercel.json"), "{}\n");
+  git(repo, "add", "vercel.json");
+  git(repo, "commit", "-m", "fix: configure deployment.");
+  assert.equal(check(app, git(repo, "rev-parse", "HEAD")), "true");
+  git(repo, "rm", "src/app.js");
+  git(repo, "commit", "-m", "fix: remove application.");
+  assert.equal(check("HEAD^", "HEAD"), "true");
+  fs.mkdirSync(path.join(repo, ".github", "workflows"), { recursive: true });
+  fs.writeFileSync(path.join(repo, ".github", "workflows", "quality.yml"), "name: quality\n");
+  git(repo, "add", ".github/workflows");
+  git(repo, "commit", "-m", "fix: add workflow.");
+  assert.equal(check("HEAD^", "HEAD"), "true");
+  assert.notEqual(run(repo, "sh", [script, "invalid-ref", "HEAD"]).status, 0);
+});
+
 test("push rejects changes added to the review marker commit", (t) => {
   const { repo } = fixture(t);
   fs.writeFileSync(path.join(repo, "index.html"), "reviewed\n");
