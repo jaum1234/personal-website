@@ -44,23 +44,22 @@ Install the Git hook once after `npm ci`:
 npm run hooks:install
 ```
 
-For staged changes beyond `AGENTS.md`-only edits, the hook runs Node tests,
-Playwright, and a Lighthouse SEO audit against an export of the exact staged
-Git index. Lighthouse must score 100 and have no audit errors; unstaged edits
-are not included. The checks use Docker and the pinned Playwright image, so
-Docker must be available and the image/dependencies must be downloadable. You
-can run the same gate manually with `npm run check:precommit`.
+For staged changes beyond `AGENTS.md`-only edits, the hook runs Playwright and a
+Lighthouse SEO audit against an export of the exact staged Git index. Lighthouse
+must score 100 and have no audit errors; unstaged edits are not included. The
+checks use Docker and the pinned Playwright image, so Docker must be available
+and the image/dependencies must be downloadable. You can run the same gate
+manually with `npm run check:precommit`.
 
 ## CI quality pipeline
 
 Pushes and pull requests run Playwright and Lighthouse SEO in independent jobs.
-The Playwright job runs Node tests and Playwright; both jobs install dependencies
-independently. They invoke the same commands as the local
+Both jobs install dependencies independently. They invoke the same commands as the local
 `npm run check:pipeline` gate: `npm run test:docker` and
 `npm run audit:seo:docker`. Run `npm run check:pipeline` locally to run all
-checks fail-fast; it installs dependencies, runs the Node test suites, runs
-Playwright in the pinned `mcr.microsoft.com/playwright:v1.66.1-noble` image,
-and requires Lighthouse SEO to score 100. Unlike `npm run check:precommit`, the
+checks fail-fast; it installs dependencies, runs Playwright in the pinned
+`mcr.microsoft.com/playwright:v1.66.1-noble` image, and requires Lighthouse SEO
+to score 100. Unlike `npm run check:precommit`, the
 shared pipeline checks the working tree. The pre-commit wrapper first exports
 only the staged Git index, then runs this pipeline against that snapshot;
 staged changes affecting only `AGENTS.md` continue to skip the pipeline checks.

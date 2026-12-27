@@ -9,7 +9,6 @@ interactive terminal-style experience. Playwright tests live in `tests/`;
 
 - Install dependencies: `npm ci` (Node.js 22 or later).
 - Start the local server: `./start-server.sh`.
-- Run commit-message tests: `npm run test:commit-message`.
 - Run Playwright suite: `npm run test:docker`.
 - Run the staged pre-commit checks: `npm run check:precommit`.
 - Run the SEO audit against a running local server: `npm run audit:seo`.
