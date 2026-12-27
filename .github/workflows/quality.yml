@@ -30,3 +30,45 @@ jobs:
         run: npm ci --ignore-scripts
       - name: Lighthouse SEO
         run: npm run audit:seo:docker
+
+  deploy-production:
+    needs: [playwright, lighthouse]
+    if: github.event_name == 'push' && github.ref == 'refs/heads/master'
+    concurrency:
+      group: production-deployment
+      cancel-in-progress: false
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the tested commit
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - name: Ensure master still points to the tested commit
+        env:
+          TESTED_SHA: ${{ github.sha }}
+        run: |
+          remote_sha="$(git ls-remote https://github.com/${GITHUB_REPOSITORY}.git refs/heads/master | cut -f1)"
+          if [ "$remote_sha" != "$TESTED_SHA" ]; then
+            echo "Skipping deployment: master advanced beyond tested commit $TESTED_SHA."
+            exit 1
+          fi
+      - name: Install Vercel CLI
+        run: npm install --global vercel@64.1.0
+      - name: Pull production environment
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+          VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+        run: vercel pull --yes --environment=production
+      - name: Build production deployment
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+          VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+        run: vercel build --prod
+      - name: Deploy prebuilt production artifact
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+          VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+        run: vercel deploy --prebuilt --prod
