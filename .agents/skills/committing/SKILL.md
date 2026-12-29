@@ -3,7 +3,7 @@ name: committing
 description: Use when the user asks to commit changes, amend a commit, or draft/review a commit or pull-request description, especially when unrelated working-tree changes or a possibly pushed commit create scope or history risks.
 ---
 
-# Commiting
+# Committing
 
 ## Overview
 
