@@ -14,3 +14,16 @@ interactive terminal-style experience. `server.js` serves the site locally.
 - Run the SEO audit against a running local server: `npm run audit:seo`.
 - Install git hooks: `npm run hooks:install`.
 
+# Tests
+
+- Place end-to-end tests in the root `e2e/` directory.
+- Place unit and integration tests alongside their corresponding implementation,
+  using the same base name with `.unit.*` or `.integration.*` respectively
+  (for example, `widget.js` and `widget.unit.js`).
+- Do not create a separate root `tests/` directory.
+
+# Pushes
+
+Before every push, dispatch an independent agent to review the changes being
+pushed, and wait for its findings. Update .last.reviewed.commit with the last commit hash that was reviewed and approved.
+
