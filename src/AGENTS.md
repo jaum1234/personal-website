@@ -1,5 +1,7 @@
 # Application code
 
+Use the `tdd` skill for every change to application code or tests in `src/`.
+
 Application code must be self-testing: maintain comprehensive automated
 end-to-end, unit, or integration tests alongside functional changes. Add or
 update tests to cover changed behavior and meaningful failure cases, so a
