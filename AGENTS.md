@@ -25,5 +25,6 @@ interactive terminal-style experience. `server.js` serves the site locally.
 # Pushes
 
 Before every push, dispatch an independent agent to review the changes being
-pushed, and wait for its findings. Update .last.reviewed.commit with the last commit hash that was reviewed and approved.
+pushed, and wait for its findings. Update `.last-reviewed-commit` with the last
+commit hash reviewed and approved.
 
