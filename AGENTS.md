@@ -13,7 +13,7 @@ interactive terminal-style experience. `server.js` serves the site locally.
   behavior it tests (for example, `language-switching.spec.js`).
 - Changes outside `src/` do not require automated tests; verify them with
   appropriate deterministic checks instead.
-- Leave `.opencode/` untouched.
+- Store custom agent skills in `.agents/skills/`.
 
 # Commands
 
