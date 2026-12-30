@@ -1,0 +1,33 @@
+# Responsive hamburger menu verification
+
+**Verdict**: FAIL
+**Proofs**: `proofs.md` at 9df0547
+**Verifier**: independent sub-agent (author != verifier)
+
+## Checks
+
+| Check | Test | Holds |
+| --- | --- | --- |
+| C1 | `responsive-hamburger-menu.spec.js` `responsive menu preserves the requested header at 320, 768, and 1024px` | yes |
+| C2 | `responsive-hamburger-menu.spec.js` `menu toggle opens the ordered Portuguese links and closes on a second activation` | yes |
+| C3 | `responsive-hamburger-menu.spec.js` `selecting a section navigates and closes the menu` | yes |
+| C4 | `responsive-hamburger-menu.spec.js` `outside click closes the menu` | yes |
+| C5 | `responsive-hamburger-menu.spec.js` `Escape closes the menu and returns focus to its toggle` | yes |
+| C6 | `responsive-hamburger-menu.spec.js` `mode switching closes the menu and terminal retains separate controls` | no - it hides the web header but never proves the open menu state is cleared |
+| C7 | `responsive-hamburger-menu.spec.js` `crossing the desktop breakpoint resets the menu and restores desktop navigation` | yes |
+| C8 | `responsive-hamburger-menu.spec.js` `responsive header controls remain visible without horizontal overflow` | no - right alignment is not asserted while the menu is open |
+| C9 | `responsive-hamburger-menu.spec.js` `section navigation remains visible and works without JavaScript` | yes |
+| C10 | `responsive-hamburger-menu.spec.js` `language changes update open and closed responsive navigation` | yes |
+| C11 | `responsive-hamburger-menu.spec.js` `keyboard activation toggles the menu with a localized accessible name` | yes |
+| C12 | `responsive-hamburger-menu.spec.js` `narrow mode switching preserves the selected mode preference` | yes |
+| C13 | `responsive-hamburger-menu.spec.js` `all five open-menu links fit at 320px without horizontal overflow` | yes |
+
+## Findings
+
+| Finding | Evidence | Fix | Closed |
+| --- | --- | --- | --- |
+| C6 can pass without closing the dropdown state on mode switch | The test switches to terminal, then only asserts that `.site-header` and `.menu-toggle` are hidden. It does not switch back to web or otherwise assert `aria-expanded="false"`; a stale open state could survive invisibly and reopen on return. | After switching to terminal, switch back to web and assert the navigation is hidden and the hamburger has `aria-expanded="false"`. | |
+| C8 does not prove controls stay on the right while the dropdown is open | The test checks visibility and overflow in both states, but never measures the controls' right edge when open. The only right-edge assertion is in C1's test, before opening the menu. | Assert the controls' right edge against the header's padded right edge after opening, at each claimed width. | |
+| JavaScript-disabled mobile view exposes a nonfunctional hamburger | In `src/styles.css`, the mobile rule sets `.site-header .menu-toggle { display: block; }`, overriding the browser's hidden-attribute display rule. With JavaScript disabled, the initial `hidden` attribute is never removed and no click handler is installed, so the visible button cannot open anything. C9 only checks links and does not catch the dead control. | Keep the toggle hidden until JavaScript initializes it, or use a JS-enabled class to gate the mobile `display: block` rule; assert it is hidden in the no-JavaScript case. | |
+
+Boundary examples run at HEAD (throwaway test, not proof reruns): 1025px showed desktop navigation and no hamburger; 321px showed the responsive menu without overflow, and with JavaScript disabled showed all five visible links without overflow. Both passed.
