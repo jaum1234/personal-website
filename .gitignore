@@ -2,3 +2,5 @@ node_modules/
 test-results/
 playwright-report/
 lighthouse-seo.html
+__pycache__/
+*.pyc
