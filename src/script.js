@@ -176,11 +176,12 @@ function setMode(mode, moveFocus = false) {
 for (const button of document.querySelectorAll("[data-mode]")) {
   button.addEventListener("click", () => setMode(button.dataset.mode, true));
 }
-let initialMode = "terminal";
+let initialMode = window.matchMedia("(max-width: 1024px)").matches ? "web" : "terminal";
 try {
-  if (localStorage.getItem("portfolio-mode") === "web") initialMode = "web";
+  const savedMode = localStorage.getItem("portfolio-mode");
+  if (savedMode === "web" || savedMode === "terminal") initialMode = savedMode;
 } catch {
-  // Start in terminal mode when storage is unavailable.
+  // Use the viewport default when storage is unavailable.
 }
 setMode(initialMode);
 

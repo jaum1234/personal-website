@@ -418,6 +418,18 @@ h2 {
   line-height: 1.5;
 }
 
+@media (max-width: 1024px) {
+  .terminal-prompt {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .terminal-prompt button {
+    grid-column: 2;
+    justify-self: start;
+  }
+}
+
 @media (max-width: 700px) {
   html {
     scroll-padding-top: 160px;
