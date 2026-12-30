@@ -88,7 +88,7 @@ Proof: run menu | ✓ last section link remains reachable with enlarged text in 
 ## Handoff
 
 - **Settled mid-build:** none
-- **Dispatched:** independent GPT-6 Luna verifier, reviewing `9df0547`, returned FAIL; no verifier dispatched in the fix round (parent owns dispatch)
-- **Boundary:** `703ed28` positions the dropdown; `8b4a0ba` preserves no-JavaScript in-flow navigation; `142f85d` caps height and adds internal scrolling; actual-header-height update and C16 proof pending
+- **Dispatched:** independent GPT-6 Luna verifier, reviewing `9df0547`, returned FAIL; responsive-height review at `44309f3` found C10/C16 gaps; follow-up review pending
+- **Boundary:** `703ed28` positions the dropdown; `8b4a0ba` preserves no-JavaScript in-flow navigation; `142f85d` caps height and adds internal scrolling; `44309f3` measures actual header height; follow-up assertions and proofs pending
 - **Abandoned:** none
 - **Walked:** `e2e/responsive-hamburger-menu.spec.js` exercised narrow web header, open/closed menu, desktop breakpoint, language changes, terminal mode, and the no-JavaScript fallback; users reach the states via the hamburger, language buttons, mode switch, section links, and viewport resize.

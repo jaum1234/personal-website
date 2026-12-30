@@ -156,6 +156,15 @@ test("language changes update open and closed responsive navigation", async ({ p
   await page.getByRole("button", { name: "Close menu" }).click();
   await expect(page.getByRole("button", { name: "Open menu" })).toBeVisible();
   await expect(page.locator(".site-header").getByRole("button", { name: "EN", exact: true })).toHaveAttribute("aria-pressed", "true");
+  await expect(page.getByRole("navigation")).toBeHidden();
+  await page.locator(".site-header").getByRole("button", { name: "PT", exact: true }).click();
+  await expect(page.getByRole("button", { name: "Abrir menu" })).toBeVisible();
+  await expect(page.getByRole("navigation")).toBeHidden();
+  await expect(page.locator(".site-header").getByRole("button", { name: "PT", exact: true })).toHaveAttribute("aria-pressed", "true");
+  await page.getByRole("button", { name: "Abrir menu" }).click();
+  await expect(page.getByRole("navigation").getByRole("link")).toHaveText([
+    "Sobre", "Habilidades", "Experiência", "Formação", "Contato",
+  ]);
 });
 
 test("keyboard activation toggles the menu with a localized accessible name", async ({ page }) => {
@@ -228,7 +237,9 @@ test("last section link is reachable in the internally scrolling dropdown at 768
 
   const dropdown = page.getByRole("navigation");
   const lastLink = dropdown.getByRole("link", { name: "Contato" });
+  const headerBounds = await page.locator(".site-header").boundingBox();
   const dropdownBounds = await dropdown.boundingBox();
+  expect(dropdownBounds.y).toBeGreaterThanOrEqual(headerBounds.y + headerBounds.height - 1);
   expect(dropdownBounds.y + dropdownBounds.height).toBeLessThanOrEqual(200);
   const scrollability = await dropdown.evaluate((element) => ({
     clientHeight: element.clientHeight,
