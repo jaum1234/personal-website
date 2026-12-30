@@ -4,7 +4,7 @@ Build: `npm run check:pipeline`
 Run menu: `npm run test:docker -- e2e/responsive-hamburger-menu.spec.js`
 Plan: `.specs/features/responsive-hamburger-menu/plan.md`
 
-14 checks in 1 slice · 0 one-way doors · 0 open, of which 0 block
+15 checks in 1 slice · 0 one-way doors · 0 open, of which 0 block
 
 ## Checks
 
@@ -52,12 +52,16 @@ Proof: run menu | ✓ all five open-menu links fit at 320px without horizontal o
 **C14** - At 320, 768 and 1024px, opening the dropdown places it below the header without changing header height or pushing main content down (AC 2).
 Proof: run menu | ✓ dropdown opens below header without expanding the header at 320, 768, and 1024px
 
+**C15** - At 768×200px, the open dropdown fits within the available viewport height, scrolls internally, and allows the visitor to activate the last section link (AC 2, 4).
+Proof: run menu | ✓ last section link is reachable in the internally scrolling dropdown at 768x200
+
 ## Coverage
 
 | Set (size) | Member -> proof | Unproven |
 | --- | --- | --- |
 | viewport widths (3) | 320 C1, C8, C13 · 768 C1, C8 · 1024 C1, C8 | - |
 | dropdown placement widths (3) | 320 C14 · 768 C14 · 1024 C14 | - |
+| short dropdown viewport (1) | 768×200 C15 | - |
 | Portuguese section links/order (5) | Sobre C2 · Habilidades C2 · Experiência C2 · Formação C2 · Contato C2 | - |
 | English section links/order (5) | About C10 · Skills C10 · Experience C10 · Education C10 · Contact C10 | - |
 | header controls/modes (3) | brand C8 · language controls C8 · mode control C8 | - |
@@ -81,6 +85,6 @@ Proof: run menu | ✓ dropdown opens below header without expanding the header a
 
 - **Settled mid-build:** none
 - **Dispatched:** independent GPT-6 Luna verifier, reviewing `9df0547`, returned FAIL; no verifier dispatched in the fix round (parent owns dispatch)
-- **Boundary:** `0bb7f08` closes C6/C8; `703ed28` positions the dropdown; `8b4a0ba` preserves no-JavaScript in-flow navigation; proofs passed at `0b35da5` (15 pass, 0 fail)
+- **Boundary:** `703ed28` positions the dropdown; `8b4a0ba` preserves no-JavaScript in-flow navigation; this change adds internal scrolling for short viewports; proof pending
 - **Abandoned:** none
 - **Walked:** `e2e/responsive-hamburger-menu.spec.js` exercised narrow web header, open/closed menu, desktop breakpoint, language changes, terminal mode, and the no-JavaScript fallback; users reach the states via the hamburger, language buttons, mode switch, section links, and viewport resize.

@@ -220,3 +220,25 @@ test("dropdown opens below header without expanding the header at 320, 768, and 
     await page.getByRole("button", { name: "Fechar menu" }).click();
   }
 });
+
+test("last section link is reachable in the internally scrolling dropdown at 768x200", async ({ page }) => {
+  await openWeb(page);
+  await page.setViewportSize({ width: 768, height: 200 });
+  await page.getByRole("button", { name: "Abrir menu" }).click();
+
+  const dropdown = page.getByRole("navigation");
+  const lastLink = dropdown.getByRole("link", { name: "Contato" });
+  const dropdownBounds = await dropdown.boundingBox();
+  expect(dropdownBounds.y + dropdownBounds.height).toBeLessThanOrEqual(200);
+  const scrollability = await dropdown.evaluate((element) => ({
+    clientHeight: element.clientHeight,
+    scrollHeight: element.scrollHeight,
+  }));
+  expect(scrollability.scrollHeight).toBeGreaterThan(scrollability.clientHeight);
+
+  await lastLink.scrollIntoViewIfNeeded();
+  await expect(lastLink).toBeInViewport();
+  await expect.poll(() => dropdown.evaluate((element) => element.scrollTop)).toBeGreaterThan(0);
+  await lastLink.click();
+  await expect(page).toHaveURL(/#contato$/);
+});
