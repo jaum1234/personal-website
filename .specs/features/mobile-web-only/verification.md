@@ -1,7 +1,7 @@
 # Mobile web-only verification
 
 **Verdict**: PASS
-**Proofs**: `proofs.md` at ec4eeea
+**Proofs**: `proofs.md` records a run against tested revision ec4eeea
 **Verifier**: independent sub-agent (author != verifier)
 
 ## Checks
