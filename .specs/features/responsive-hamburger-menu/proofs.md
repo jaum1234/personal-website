@@ -1,6 +1,6 @@
 # responsive-hamburger-menu proofs
 
-**HEAD**: 8141b7b
+**HEAD**: 76f9619
 **Tree**: clean
 **Shell**: /bin/sh
 **Result**: 17 pass, 0 fail
@@ -30,19 +30,19 @@
 `Run menu` - exit 0
 
 ```
-  ✓   4 e2e/responsive-hamburger-menu.spec.js:53:1 › outside click closes the menu (215ms)
-  ✓   5 e2e/responsive-hamburger-menu.spec.js:61:1 › Escape closes the menu and returns focus to its toggle (212ms)
-  ✓   6 e2e/responsive-hamburger-menu.spec.js:72:1 › mode switching closes the menu and terminal retains separate controls (282ms)
-  ✓   7 e2e/responsive-hamburger-menu.spec.js:87:1 › crossing the desktop breakpoint resets the menu and restores desktop navigation (234ms)
-  ✓   8 e2e/responsive-hamburger-menu.spec.js:100:1 › responsive header controls remain visible without horizontal overflow (533ms)
-  ✓   9 e2e/responsive-hamburger-menu.spec.js:127:1 › section navigation remains visible and works without JavaScript (522ms)
-  ✓  10 e2e/responsive-hamburger-menu.spec.js:147:1 › language changes update open and closed responsive navigation (373ms)
-  ✓  11 e2e/responsive-hamburger-menu.spec.js:170:1 › keyboard activation toggles the menu with a localized accessible name (231ms)
-  ✓  12 e2e/responsive-hamburger-menu.spec.js:184:1 › narrow mode switching preserves the selected mode preference (283ms)
-  ✓  13 e2e/responsive-hamburger-menu.spec.js:198:1 › all five open-menu links fit at 320px without horizontal overflow (255ms)
-  ✓  14 e2e/responsive-hamburger-menu.spec.js:212:1 › dropdown opens below header without expanding the header at 320, 768, and 1024px (463ms)
-  ✓  15 e2e/responsive-hamburger-menu.spec.js:233:1 › last section link is reachable in the internally scrolling dropdown at 768x200 (332ms)
+  ✓   4 e2e/responsive-hamburger-menu.spec.js:53:1 › outside click closes the menu (218ms)
+  ✓   5 e2e/responsive-hamburger-menu.spec.js:61:1 › Escape closes the menu and returns focus to its toggle (213ms)
+  ✓   6 e2e/responsive-hamburger-menu.spec.js:72:1 › mode switching closes the menu and terminal retains separate controls (303ms)
+  ✓   7 e2e/responsive-hamburger-menu.spec.js:87:1 › crossing the desktop breakpoint resets the menu and restores desktop navigation (236ms)
+  ✓   8 e2e/responsive-hamburger-menu.spec.js:100:1 › responsive header controls remain visible without horizontal overflow (559ms)
+  ✓   9 e2e/responsive-hamburger-menu.spec.js:127:1 › section navigation remains visible and works without JavaScript (523ms)
+  ✓  10 e2e/responsive-hamburger-menu.spec.js:147:1 › language changes update open and closed responsive navigation (375ms)
+  ✓  11 e2e/responsive-hamburger-menu.spec.js:170:1 › keyboard activation toggles the menu with a localized accessible name (252ms)
+  ✓  12 e2e/responsive-hamburger-menu.spec.js:184:1 › narrow mode switching preserves the selected mode preference (325ms)
+  ✓  13 e2e/responsive-hamburger-menu.spec.js:198:1 › all five open-menu links fit at 320px without horizontal overflow (261ms)
+  ✓  14 e2e/responsive-hamburger-menu.spec.js:212:1 › dropdown opens below header without expanding the header at 320, 768, and 1024px (478ms)
+  ✓  15 e2e/responsive-hamburger-menu.spec.js:233:1 › last section link is reachable in the internally scrolling dropdown at 768x200 (318ms)
   ✓  16 e2e/responsive-hamburger-menu.spec.js:257:1 › last section link remains reachable with enlarged text in a short viewport (313ms)
 
-  16 passed (6.8s)
+  16 passed (6.7s)
 ```
