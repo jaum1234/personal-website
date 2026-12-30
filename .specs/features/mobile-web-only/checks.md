@@ -67,7 +67,7 @@ Status: closed at `6e7012e`
 ## Handoff
 
 - **Settled mid-build:** none
-- **Dispatched:** none
+- **Dispatched:** Verifier round 1 at `a14565e`, returned
 - **Boundary:** `6e7012e`
 - **Abandoned:** none
 - **Walked:** none - no capture-backed criteria
