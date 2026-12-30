@@ -166,6 +166,17 @@ const desktopNavigation = window.matchMedia("(min-width: 1025px)");
 
 webHeader.classList.add("menu-enhanced");
 
+function updateMenuViewportHeight() {
+  webHeader.style.setProperty(
+    "--menu-header-height",
+    `${webHeader.getBoundingClientRect().height}px`,
+  );
+}
+
+updateMenuViewportHeight();
+new ResizeObserver(updateMenuViewportHeight).observe(webHeader);
+window.addEventListener("resize", updateMenuViewportHeight);
+
 function updateMenuLabel() {
   const language = document.documentElement.lang === "pt-BR" ? "pt" : "en";
   const label = menuToggle.getAttribute("aria-expanded") === "true" ? "closeMenu" : "openMenu";
