@@ -81,6 +81,6 @@ Proof: run menu | ✓ dropdown opens below header without expanding the header a
 
 - **Settled mid-build:** none
 - **Dispatched:** independent GPT-6 Luna verifier, reviewing `9df0547`, returned FAIL; no verifier dispatched in the fix round (parent owns dispatch)
-- **Boundary:** `0bb7f08` closes C6/C8; `703ed28` closes dropdown placement; `8b4a0ba` preserves no-JavaScript in-flow navigation; proof rerun pending
+- **Boundary:** `0bb7f08` closes C6/C8; `703ed28` positions the dropdown; `8b4a0ba` preserves no-JavaScript in-flow navigation; proofs passed at `0b35da5` (15 pass, 0 fail)
 - **Abandoned:** none
 - **Walked:** `e2e/responsive-hamburger-menu.spec.js` exercised narrow web header, open/closed menu, desktop breakpoint, language changes, terminal mode, and the no-JavaScript fallback; users reach the states via the hamburger, language buttons, mode switch, section links, and viewport resize.
