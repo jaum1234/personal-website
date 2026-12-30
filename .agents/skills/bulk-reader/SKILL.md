@@ -1,11 +1,10 @@
 ---
 name: bulk-reader
-description: "Delegate bulk file reading to GPT Luna 6 subagent. Use when you need to read files >350 lines, answer questions across 3+ files, or summarize large diffs."
+description: "Use when reading files over 350 lines, answering questions across 3+ files, or summarizing large diffs."
 ---
 
-Dispatch the subagent with the question that needs to be answered (use --question "<question>" syntax) and the file paths (--paths <file1> [<file2> ...] syntax).
+Use `functions.subagent` with agent `explore` for broad read-only searches or `general` when the work needs deeper analysis. Set `description` to a short task label. Put both the question and the relevant file paths in `prompt`; the subagent tool has no separate question or paths flags. Set `model` to `openai/gpt-6-luna` when that model is appropriate and available.
 
-Each call is independent. To ask a follow-up, ask again with the same `--paths` — the files
-go to the CPT Luna 6 subagent, never into your context, so re-sending them costs you nothing.
+Each call is independent. Include the paths again in the prompt for follow-ups, and provide enough context for the subagent to answer the question without assuming earlier calls are available.
 
 Verify specific line numbers or exact values before using them in edits.
