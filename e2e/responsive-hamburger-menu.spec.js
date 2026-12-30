@@ -79,6 +79,9 @@ test("mode switching closes the menu and terminal retains separate controls", as
   await expect(terminal.getByRole("button", { name: "PT" })).toBeVisible();
   await expect(terminal.getByRole("button", { name: "Modo web" })).toBeVisible();
   await expect(page.locator(".menu-toggle")).toBeHidden();
+  await terminal.getByRole("button", { name: "Modo web" }).click();
+  await expect(page.getByRole("navigation")).toBeHidden();
+  await expect(page.getByRole("button", { name: "Abrir menu" })).toHaveAttribute("aria-expanded", "false");
 });
 
 test("crossing the desktop breakpoint resets the menu and restores desktop navigation", async ({ page }) => {
@@ -104,9 +107,19 @@ test("responsive header controls remain visible without horizontal overflow", as
     await expect(header.locator(".language-switch")).toBeVisible();
     await expect(header.getByRole("button", { name: "Modo terminal" })).toBeVisible();
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+    const headerBounds = await header.boundingBox();
+    const controlsBounds = await header.locator(".terminal-controls").boundingBox();
+    const rightPadding = Number.parseFloat(await header.evaluate((element) => getComputedStyle(element).paddingRight));
+    const paddedRightEdge = headerBounds.x + headerBounds.width - rightPadding;
+    expect(Math.abs(controlsBounds.x + controlsBounds.width - paddedRightEdge)).toBeLessThanOrEqual(1);
     await toggle.click();
     await expect(page.getByRole("navigation")).toBeVisible();
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+    const openHeaderBounds = await header.boundingBox();
+    const openControlsBounds = await header.locator(".terminal-controls").boundingBox();
+    const openRightPadding = Number.parseFloat(await header.evaluate((element) => getComputedStyle(element).paddingRight));
+    const openPaddedRightEdge = openHeaderBounds.x + openHeaderBounds.width - openRightPadding;
+    expect(Math.abs(openControlsBounds.x + openControlsBounds.width - openPaddedRightEdge)).toBeLessThanOrEqual(1);
     await page.getByRole("button", { name: "Fechar menu" }).click();
   }
 });
@@ -115,6 +128,7 @@ test("section navigation remains visible and works without JavaScript", async ({
   const page = await browser.newPage({ javaScriptEnabled: false, viewport: { width: 320, height: 900 } });
   await page.goto("/");
   const navigation = page.getByRole("navigation");
+  await expect(page.locator("button[aria-controls='site-navigation']")).toBeHidden();
   await expect(navigation.getByRole("link")).toHaveText([
     "Sobre", "Habilidades", "Experiência", "Formação", "Contato",
   ]);

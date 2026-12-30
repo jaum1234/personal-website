@@ -441,7 +441,7 @@ h2 {
     flex: 1 0 100%;
   }
 
-  .site-header .menu-toggle {
+  .site-header.menu-enhanced .menu-toggle {
     display: block;
     order: 2;
   }

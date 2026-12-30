@@ -4,7 +4,7 @@ Build: `npm run check:pipeline`
 Run menu: `npm run test:docker -- e2e/responsive-hamburger-menu.spec.js`
 Plan: `.specs/features/responsive-hamburger-menu/plan.md`
 
-24 checks in 1 slice · 0 one-way doors · 0 open, of which 0 block
+13 checks in 1 slice · 0 one-way doors · 0 open, of which 0 block
 
 ## Checks
 
@@ -34,7 +34,7 @@ Proof: run menu | ✓ crossing the desktop breakpoint resets the menu and restor
 **C8** - At 320, 768 and 1024px, brand and visible controls do not overflow; language and mode controls remain on the right with menu closed and open (AC 9, 12, 13).
 Proof: run menu | ✓ responsive header controls remain visible without horizontal overflow
 
-**C9** - With JavaScript disabled at 320px, all five existing section links remain visible and a link navigates to its target (AC 14, 15).
+**C9** - With JavaScript disabled at 320px, the hamburger is hidden, all five existing section links remain visible and a link navigates to its target (AC 14, 15).
 Proof: run menu | ✓ section navigation remains visible and works without JavaScript
 
 **C10** - English mode shows the five translated links in order; changing language with menu open updates labels, and changing while closed preserves selected language and visible controls (AC 16, 17, 18).
@@ -58,7 +58,7 @@ Proof: run menu | ✓ all five open-menu links fit at 320px without horizontal o
 | English section links/order (5) | About C10 · Skills C10 · Experience C10 · Education C10 · Contact C10 | - |
 | header controls/modes (3) | brand C8 · language controls C8 · mode control C8 | - |
 | close triggers (5) | toggle C2 · selection C3 · outside click C4 · Escape C5 · mode switch C6 | - |
-| no-JavaScript fallback (2) | visible links C9 · existing target navigation C9 | - |
+| no-JavaScript fallback (3) | hidden hamburger C9 · visible links C9 · existing target navigation C9 | - |
 | responsive states (2) | closed C1, C8 · open C1, C8 | - |
 
 ## Swept
@@ -76,7 +76,7 @@ Proof: run menu | ✓ all five open-menu links fit at 320px without horizontal o
 ## Handoff
 
 - **Settled mid-build:** none
-- **Dispatched:** none - parent will dispatch the independent verifier; implementation author did not dispatch
-- **Boundary:** C1-C13 implemented at `c1b83ac`; mechanical proofs pending
+- **Dispatched:** independent GPT-6 Luna verifier, reviewing `9df0547`, returned FAIL; no verifier dispatched in the fix round (parent owns dispatch)
+- **Boundary:** fix-round assertions and JavaScript gating added; mechanical proofs pending
 - **Abandoned:** none
 - **Walked:** `e2e/responsive-hamburger-menu.spec.js` exercised narrow web header, open/closed menu, desktop breakpoint, language changes, terminal mode, and the no-JavaScript fallback; users reach the states via the hamburger, language buttons, mode switch, section links, and viewport resize.

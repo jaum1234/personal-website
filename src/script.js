@@ -164,6 +164,8 @@ const menuToggle = document.querySelector(".menu-toggle");
 const siteNavigation = document.querySelector("#site-navigation");
 const desktopNavigation = window.matchMedia("(min-width: 1025px)");
 
+webHeader.classList.add("menu-enhanced");
+
 function updateMenuLabel() {
   const language = document.documentElement.lang === "pt-BR" ? "pt" : "en";
   const label = menuToggle.getAttribute("aria-expanded") === "true" ? "closeMenu" : "openMenu";
