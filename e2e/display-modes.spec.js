@@ -112,7 +112,9 @@ test("MODE-12 stacks narrow terminal controls and keeps the page within the view
   }
   await input.fill("help");
   await execute.click();
-  await expect(page.locator("#terminal-transcript")).toContainText("about");
+  await expect(page.locator("#terminal-transcript")).toContainText(
+    "Comandos disponíveis: help, about, skills, experience, education, contact, clear",
+  );
 });
 
 test("MODE-13 changes language in either mode at a narrow viewport", async ({ page }) => {
@@ -125,6 +127,9 @@ test("MODE-13 changes language in either mode at a narrow viewport", async ({ pa
   await page.getByRole("button", { name: "PT" }).click();
   await expect(page.locator("html")).toHaveAttribute("lang", "pt-BR");
   await expect(page.getByRole("textbox", { name: "Comando" })).toBeVisible();
+  await expect(page.locator(".terminal-shell")).toContainText(
+    "Digite help para ver os comandos disponíveis.",
+  );
 });
 
 test("MODE-14 uses the narrow default when storage is unavailable and permits switching", async ({ page }) => {
