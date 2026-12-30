@@ -77,6 +77,6 @@ Proof: run menu | ✓ all five open-menu links fit at 320px without horizontal o
 
 - **Settled mid-build:** none
 - **Dispatched:** none - parent will dispatch the independent verifier; implementation author did not dispatch
-- **Boundary:** C1-C13 implemented at `3aede84`; mechanical proofs pending
+- **Boundary:** C1-C13 implemented at `c1b83ac`; mechanical proofs pending
 - **Abandoned:** none
-- **Walked:** not yet
+- **Walked:** `e2e/responsive-hamburger-menu.spec.js` exercised narrow web header, open/closed menu, desktop breakpoint, language changes, terminal mode, and the no-JavaScript fallback; users reach the states via the hamburger, language buttons, mode switch, section links, and viewport resize.
