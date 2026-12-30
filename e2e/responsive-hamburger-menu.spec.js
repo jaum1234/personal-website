@@ -193,3 +193,24 @@ test("all five open-menu links fit at 320px without horizontal overflow", async 
   }
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
 });
+
+test("dropdown opens below header without expanding the header at 320, 768, and 1024px", async ({ page }) => {
+  await openWeb(page);
+  for (const width of [320, 768, 1024]) {
+    await page.setViewportSize({ width, height: 900 });
+    const header = page.locator(".site-header");
+    const main = page.locator("main");
+    const closedHeader = await header.boundingBox();
+    const closedMain = await main.boundingBox();
+
+    await page.getByRole("button", { name: "Abrir menu" }).click();
+
+    const openHeader = await header.boundingBox();
+    const openMain = await main.boundingBox();
+    const dropdown = await page.getByRole("navigation").boundingBox();
+    expect(dropdown.y).toBeGreaterThanOrEqual(openHeader.y + openHeader.height - 1);
+    expect(Math.abs(openHeader.height - closedHeader.height)).toBeLessThanOrEqual(1);
+    expect(Math.abs(openMain.y - closedMain.y)).toBeLessThanOrEqual(1);
+    await page.getByRole("button", { name: "Fechar menu" }).click();
+  }
+});

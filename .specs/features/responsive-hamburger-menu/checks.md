@@ -4,7 +4,7 @@ Build: `npm run check:pipeline`
 Run menu: `npm run test:docker -- e2e/responsive-hamburger-menu.spec.js`
 Plan: `.specs/features/responsive-hamburger-menu/plan.md`
 
-13 checks in 1 slice · 0 one-way doors · 0 open, of which 0 block
+14 checks in 1 slice · 0 one-way doors · 0 open, of which 0 block
 
 ## Checks
 
@@ -49,11 +49,15 @@ Proof: run menu | ✓ narrow mode switching preserves the selected mode preferen
 **C13** - At 320px, opening the menu shows all five links without horizontal overflow (AC 23).
 Proof: run menu | ✓ all five open-menu links fit at 320px without horizontal overflow
 
+**C14** - At 320, 768 and 1024px, opening the dropdown places it below the header without changing header height or pushing main content down (AC 2).
+Proof: run menu | ✓ dropdown opens below header without expanding the header at 320, 768, and 1024px
+
 ## Coverage
 
 | Set (size) | Member -> proof | Unproven |
 | --- | --- | --- |
 | viewport widths (3) | 320 C1, C8, C13 · 768 C1, C8 · 1024 C1, C8 | - |
+| dropdown placement widths (3) | 320 C14 · 768 C14 · 1024 C14 | - |
 | Portuguese section links/order (5) | Sobre C2 · Habilidades C2 · Experiência C2 · Formação C2 · Contato C2 | - |
 | English section links/order (5) | About C10 · Skills C10 · Experience C10 · Education C10 · Contact C10 | - |
 | header controls/modes (3) | brand C8 · language controls C8 · mode control C8 | - |
@@ -77,6 +81,6 @@ Proof: run menu | ✓ all five open-menu links fit at 320px without horizontal o
 
 - **Settled mid-build:** none
 - **Dispatched:** independent GPT-6 Luna verifier, reviewing `9df0547`, returned FAIL; no verifier dispatched in the fix round (parent owns dispatch)
-- **Boundary:** `0bb7f08` closes C6/C8/C9 findings; mechanical proofs passed at `3b54a27` (14 pass, 0 fail)
+- **Boundary:** `0bb7f08` closes C6/C8/C9; C14 covers dropdown placement; mechanical proofs pending
 - **Abandoned:** none
 - **Walked:** `e2e/responsive-hamburger-menu.spec.js` exercised narrow web header, open/closed menu, desktop breakpoint, language changes, terminal mode, and the no-JavaScript fallback; users reach the states via the hamburger, language buttons, mode switch, section links, and viewport resize.
