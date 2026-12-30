@@ -77,6 +77,6 @@ Proof: run menu | ✓ all five open-menu links fit at 320px without horizontal o
 
 - **Settled mid-build:** none
 - **Dispatched:** independent GPT-6 Luna verifier, reviewing `9df0547`, returned FAIL; no verifier dispatched in the fix round (parent owns dispatch)
-- **Boundary:** fix-round assertions and JavaScript gating added; mechanical proofs pending
+- **Boundary:** `0bb7f08` closes C6/C8/C9 findings; mechanical proofs passed at `3b54a27` (14 pass, 0 fail)
 - **Abandoned:** none
 - **Walked:** `e2e/responsive-hamburger-menu.spec.js` exercised narrow web header, open/closed menu, desktop breakpoint, language changes, terminal mode, and the no-JavaScript fallback; users reach the states via the hamburger, language buttons, mode switch, section links, and viewport resize.
