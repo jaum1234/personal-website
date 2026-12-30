@@ -26,11 +26,11 @@ Status: closed at `6e7012e`
 
 **C5** - Running `help` from the execute button in narrow terminal mode displays the existing command results (AC 10)
 Proof: run e2e | ✓ MODE-12 stacks narrow terminal controls and keeps the page within the viewport
-Status: closed at `6e7012e`
+Status: closed at `d9b2f6c`
 
 **C6** - At 320px visitors can change language in both modes and see the selected language (AC 11)
 Proof: run e2e | ✓ MODE-13 changes language in either mode at a narrow viewport
-Status: closed at `6e7012e`
+Status: closed at `d9b2f6c`
 
 **C7** - With storage unavailable at 1024px, web mode opens and switching to terminal remains possible (AC 12)
 Proof: run e2e | ✓ MODE-14 uses the narrow default when storage is unavailable and permits switching
@@ -68,6 +68,6 @@ Status: closed at `6e7012e`
 
 - **Settled mid-build:** none
 - **Dispatched:** Verifier round 1 at `a14565e`, returned
-- **Boundary:** `6e7012e`
+- **Boundary:** C1-C8 closed at `d9b2f6c`
 - **Abandoned:** none
 - **Walked:** none - no capture-backed criteria

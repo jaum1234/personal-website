@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "promote_threshold": 2,
+  "window_days": 45,
+  "quarantine_threshold": 2,
+  "next_id": 3,
+  "lessons": [
+    {
+      "id": "L-001",
+      "key": "weak_test::assert the complete command result not one token that appears in it",
+      "text": "Assert the complete command result, not one token that appears in it.",
+      "signal": "weak_test",
+      "scope": "terminal",
+      "status": "candidate",
+      "features": [
+        "mobile-web-only"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "C5 (terminal)"
+      ],
+      "created": "2026-12-30T01:11:10Z",
+      "last_seen": "2026-12-30T01:11:10Z"
+    },
+    {
+      "id": "L-002",
+      "key": "weak_test::assert translated user facing content not only language state or control visibility",
+      "text": "Assert translated user-facing content, not only language state or control visibility.",
+      "signal": "weak_test",
+      "scope": "terminal",
+      "status": "candidate",
+      "features": [
+        "mobile-web-only"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "C6 (terminal)"
+      ],
+      "created": "2026-12-30T01:11:12Z",
+      "last_seen": "2026-12-30T01:11:12Z"
+    }
+  ]
+}
