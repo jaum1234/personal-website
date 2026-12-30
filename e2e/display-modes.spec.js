@@ -68,7 +68,12 @@ test("MODE-10 selects the initial mode at each viewport and preference boundary"
   ]) {
     await page.setViewportSize({ width, height: 900 });
     await page.goto("/");
-    await expect(page.getByRole("navigation"))[expected === "web" ? "toBeVisible" : "toBeHidden"]();
+    await expect(page.getByRole("navigation"))[
+      expected === "web" && width > 1024 ? "toBeVisible" : "toBeHidden"
+    ]();
+    await expect(page.getByRole("button", { name: /menu/i }))[
+      expected === "web" && width <= 1024 ? "toBeVisible" : "toBeHidden"
+    ]();
     await expect(page.getByRole("region", { name: "Terminal" }))[expected === "terminal" ? "toBeVisible" : "toBeHidden"]();
   }
 
@@ -78,7 +83,12 @@ test("MODE-10 selects the initial mode at each viewport and preference boundary"
     await page.evaluate((savedMode) => localStorage.setItem("portfolio-mode", savedMode), mode);
     await page.reload();
     await expect(page.getByRole("region", { name: "Terminal" }))[mode === "terminal" ? "toBeVisible" : "toBeHidden"]();
-    await expect(page.getByRole("navigation"))[mode === "web" ? "toBeVisible" : "toBeHidden"]();
+    await expect(page.getByRole("navigation"))[
+      mode === "web" && width > 1024 ? "toBeVisible" : "toBeHidden"
+    ]();
+    await expect(page.getByRole("button", { name: /menu/i }))[
+      mode === "web" && width <= 1024 ? "toBeVisible" : "toBeHidden"
+    ]();
   }
 });
 
@@ -88,9 +98,11 @@ test("MODE-11 switches and restores either mode at a narrow viewport", async ({ 
   await page.getByRole("button", { name: "Modo terminal" }).click();
   await expect(page.getByRole("region", { name: "Terminal" })).toBeVisible();
   await page.getByRole("button", { name: "Modo web" }).click();
-  await expect(page.getByRole("navigation")).toBeVisible();
+  await expect(page.getByRole("navigation")).toBeHidden();
+  await expect(page.getByRole("button", { name: "Abrir menu" })).toBeVisible();
   await page.reload();
-  await expect(page.getByRole("navigation")).toBeVisible();
+  await expect(page.getByRole("navigation")).toBeHidden();
+  await expect(page.getByRole("button", { name: "Abrir menu" })).toBeVisible();
   await page.getByRole("button", { name: "Modo terminal" }).click();
   await page.reload();
   await expect(page.getByRole("region", { name: "Terminal" })).toBeVisible();
@@ -120,8 +132,9 @@ test("MODE-12 stacks narrow terminal controls and keeps the page within the view
 test("MODE-13 changes language in either mode at a narrow viewport", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 900 });
   await page.goto("/");
-  await page.getByRole("button", { name: "EN" }).click();
+  await page.getByRole("button", { name: "EN", exact: true }).click();
   await expect(page.locator("html")).toHaveAttribute("lang", "en");
+  await page.getByRole("button", { name: "Open menu" }).click();
   await expect(page.getByRole("navigation").getByRole("link", { name: "About" })).toBeVisible();
   await page.getByRole("button", { name: "Terminal mode" }).click();
   await page.getByRole("button", { name: "PT" }).click();
@@ -140,7 +153,8 @@ test("MODE-14 uses the narrow default when storage is unavailable and permits sw
     });
   });
   await page.goto("/");
-  await expect(page.getByRole("navigation")).toBeVisible();
+  await expect(page.getByRole("navigation")).toBeHidden();
+  await expect(page.getByRole("button", { name: "Abrir menu" })).toBeVisible();
   await page.getByRole("button", { name: "Modo terminal" }).click();
   await expect(page.getByRole("region", { name: "Terminal" })).toBeVisible();
 });
@@ -148,7 +162,8 @@ test("MODE-14 uses the narrow default when storage is unavailable and permits sw
 test("MODE-15 retains the selected mode while resizing", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 900 });
   await page.goto("/");
-  await expect(page.getByRole("navigation")).toBeVisible();
+  await expect(page.getByRole("navigation")).toBeHidden();
+  await expect(page.getByRole("button", { name: "Abrir menu" })).toBeVisible();
   await page.setViewportSize({ width: 1025, height: 900 });
   await expect(page.getByRole("navigation")).toBeVisible();
   await page.getByRole("button", { name: "Modo terminal" }).click();

@@ -9,6 +9,8 @@ const translations = {
     studiesIndex: "04 / ESTUDOS",
     connectionsIndex: "05 / CONEXÕES",
     navLabel: "Navegação principal",
+    openMenu: "Abrir menu",
+    closeMenu: "Fechar menu",
     navAbout: "Sobre",
     navSkills: "Habilidades",
     navExperience: "Experiência",
@@ -71,6 +73,8 @@ const translations = {
     studiesIndex: "04 / EDUCATION",
     connectionsIndex: "05 / CONTACT",
     navLabel: "Main navigation",
+    openMenu: "Open menu",
+    closeMenu: "Close menu",
     navAbout: "About",
     navSkills: "Skills",
     navExperience: "Experience",
@@ -135,6 +139,7 @@ function setLanguage(language) {
   for (const element of document.querySelectorAll("[data-i18n-aria]")) {
     element.setAttribute("aria-label", copy[element.dataset.i18nAria]);
   }
+  updateMenuLabel();
 
   document.title =
     language === "pt"
@@ -155,9 +160,49 @@ const terminalView = document.querySelector(".terminal-view");
 const webHeader = document.querySelector(".site-header");
 const webMain = document.querySelector("main");
 const webModeSwitch = document.querySelector(".web-mode-switch");
+const menuToggle = document.querySelector(".menu-toggle");
+const siteNavigation = document.querySelector("#site-navigation");
+const desktopNavigation = window.matchMedia("(min-width: 1025px)");
+
+function updateMenuLabel() {
+  const language = document.documentElement.lang === "pt-BR" ? "pt" : "en";
+  const label = menuToggle.getAttribute("aria-expanded") === "true" ? "closeMenu" : "openMenu";
+  menuToggle.setAttribute("aria-label", translations[language][label]);
+}
+
+function setMenuOpen(open) {
+  menuToggle.setAttribute("aria-expanded", String(open));
+  siteNavigation.hidden = !open && !desktopNavigation.matches;
+  updateMenuLabel();
+}
+
+menuToggle.hidden = false;
+siteNavigation.hidden = !desktopNavigation.matches;
+menuToggle.addEventListener("click", () => {
+  setMenuOpen(menuToggle.getAttribute("aria-expanded") !== "true");
+});
+document.addEventListener("click", (event) => {
+  if (menuToggle.getAttribute("aria-expanded") !== "true") return;
+  if (
+    siteNavigation.contains(event.target) ||
+    menuToggle.contains(event.target) ||
+    webHeader.querySelector(".terminal-controls").contains(event.target)
+  ) return;
+  setMenuOpen(false);
+});
+document.addEventListener("keydown", (event) => {
+  if (event.key !== "Escape" || menuToggle.getAttribute("aria-expanded") !== "true") return;
+  setMenuOpen(false);
+  menuToggle.focus();
+});
+siteNavigation.addEventListener("click", (event) => {
+  if (event.target.closest("a")) setMenuOpen(false);
+});
+desktopNavigation.addEventListener("change", () => setMenuOpen(false));
 
 function setMode(mode, moveFocus = false) {
   const terminal = mode === "terminal";
+  setMenuOpen(false);
   document.body.classList.toggle("web-mode", !terminal);
   terminalView.hidden = !terminal;
   webHeader.hidden = terminal;

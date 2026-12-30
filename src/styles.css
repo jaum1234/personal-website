@@ -173,6 +173,17 @@ body {
   flex-shrink: 0;
 }
 
+.menu-toggle {
+  display: none;
+  padding: 7px 10px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  color: var(--accent);
+  background: transparent;
+  font: inherit;
+  cursor: pointer;
+}
+
 .brand {
   color: var(--accent);
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -419,6 +430,40 @@ h2 {
 }
 
 @media (max-width: 1024px) {
+  .site-header {
+    flex-wrap: wrap;
+    gap: 12px;
+    padding-top: 12px;
+    padding-bottom: 12px;
+  }
+
+  .site-header .brand {
+    flex: 1 0 100%;
+  }
+
+  .site-header .menu-toggle {
+    display: block;
+    order: 2;
+  }
+
+  .site-header .terminal-controls {
+    order: 3;
+    margin-left: auto;
+  }
+
+  .site-header nav {
+    order: 4;
+    flex: 1 0 100%;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 8px 0;
+  }
+
+  .site-header nav a {
+    padding: 8px 0;
+  }
+
   .terminal-prompt {
     display: grid;
     grid-template-columns: auto minmax(0, 1fr);

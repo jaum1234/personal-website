@@ -1,0 +1,178 @@
+const { test, expect } = require("@playwright/test");
+const { openWeb } = require("../test-support/web");
+
+test("responsive menu preserves the requested header at 320, 768, and 1024px", async ({ page }) => {
+  await openWeb(page);
+  for (const width of [320, 768, 1024]) {
+    await page.setViewportSize({ width, height: 900 });
+    const header = page.locator(".site-header");
+    const toggle = page.getByRole("button", { name: /menu/i });
+    await expect(toggle).toBeVisible();
+    await expect(toggle).toHaveAttribute("aria-expanded", "false");
+    await expect(page.getByRole("navigation")).toBeHidden();
+    await expect(header.locator(".language-switch")).toBeVisible();
+    await expect(header.getByRole("button", { name: "Modo terminal" })).toBeVisible();
+    const headerBounds = await header.boundingBox();
+    const controlsBounds = await header.locator(".terminal-controls").boundingBox();
+    const headerPaddingRight = Number.parseFloat(await header.evaluate((element) => getComputedStyle(element).paddingRight));
+    expect(Math.abs(controlsBounds.x + controlsBounds.width - (headerBounds.x + headerBounds.width - headerPaddingRight))).toBeLessThanOrEqual(1);
+    await toggle.click();
+    await expect(toggle).toHaveAttribute("aria-expanded", "true");
+    await expect(page.getByRole("navigation")).toBeVisible();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+    await toggle.click();
+    await expect(toggle).toHaveAttribute("aria-expanded", "false");
+  }
+});
+
+test("menu toggle opens the ordered Portuguese links and closes on a second activation", async ({ page }) => {
+  await openWeb(page);
+  await page.setViewportSize({ width: 320, height: 900 });
+  const toggle = page.getByRole("button", { name: "Abrir menu" });
+  await toggle.click();
+  const navigation = page.getByRole("navigation");
+  await expect(navigation.getByRole("link")).toHaveText([
+    "Sobre", "Habilidades", "Experiência", "Formação", "Contato",
+  ]);
+  await expect(page.getByRole("button", { name: "Fechar menu" })).toHaveAttribute("aria-expanded", "true");
+  await page.getByRole("button", { name: "Fechar menu" }).click();
+  await expect(page.getByRole("navigation")).toBeHidden();
+  await expect(page.getByRole("button", { name: "Abrir menu" })).toHaveAttribute("aria-expanded", "false");
+});
+
+test("selecting a section navigates and closes the menu", async ({ page }) => {
+  await openWeb(page);
+  await page.setViewportSize({ width: 320, height: 900 });
+  await page.getByRole("button", { name: "Abrir menu" }).click();
+  await page.getByRole("navigation").getByRole("link", { name: "Experiência" }).click();
+  await expect(page).toHaveURL(/#experiencia$/);
+  await expect(page.locator("#experiencia")).toBeInViewport();
+  await expect(page.getByRole("navigation")).toBeHidden();
+});
+
+test("outside click closes the menu", async ({ page }) => {
+  await openWeb(page);
+  await page.setViewportSize({ width: 320, height: 900 });
+  await page.getByRole("button", { name: "Abrir menu" }).click();
+  await page.locator("#intro-title").click();
+  await expect(page.getByRole("navigation")).toBeHidden();
+});
+
+test("Escape closes the menu and returns focus to its toggle", async ({ page }) => {
+  await openWeb(page);
+  await page.setViewportSize({ width: 320, height: 900 });
+  const toggle = page.getByRole("button", { name: "Abrir menu" });
+  await toggle.click();
+  await page.getByRole("navigation").getByRole("link", { name: "Sobre" }).focus();
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("navigation")).toBeHidden();
+  await expect(page.getByRole("button", { name: "Abrir menu" })).toBeFocused();
+});
+
+test("mode switching closes the menu and terminal retains separate controls", async ({ page }) => {
+  await openWeb(page);
+  await page.setViewportSize({ width: 320, height: 900 });
+  await page.getByRole("button", { name: "Abrir menu" }).click();
+  await page.getByRole("button", { name: "Modo terminal" }).click();
+  await expect(page.locator(".site-header")).toBeHidden();
+  const terminal = page.getByLabel("Terminal");
+  await expect(terminal.getByRole("button", { name: "PT" })).toBeVisible();
+  await expect(terminal.getByRole("button", { name: "Modo web" })).toBeVisible();
+  await expect(page.locator(".menu-toggle")).toBeHidden();
+});
+
+test("crossing the desktop breakpoint resets the menu and restores desktop navigation", async ({ page }) => {
+  await openWeb(page);
+  await page.setViewportSize({ width: 768, height: 900 });
+  await page.getByRole("button", { name: "Abrir menu" }).click();
+  await page.setViewportSize({ width: 1100, height: 900 });
+  await expect(page.getByRole("navigation")).toBeVisible();
+  await expect(page.getByRole("link", { name: "Sobre" })).toBeVisible();
+  await expect(page.locator(".menu-toggle")).toBeHidden();
+  await page.setViewportSize({ width: 768, height: 900 });
+  await expect(page.getByRole("navigation")).toBeHidden();
+  await expect(page.getByRole("button", { name: "Abrir menu" })).toHaveAttribute("aria-expanded", "false");
+});
+
+test("responsive header controls remain visible without horizontal overflow", async ({ page }) => {
+  await openWeb(page);
+  for (const width of [320, 768, 1024]) {
+    await page.setViewportSize({ width, height: 900 });
+    const header = page.locator(".site-header");
+    const toggle = page.getByRole("button", { name: "Abrir menu" });
+    await expect(header.locator(".brand")).toBeVisible();
+    await expect(header.locator(".language-switch")).toBeVisible();
+    await expect(header.getByRole("button", { name: "Modo terminal" })).toBeVisible();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+    await toggle.click();
+    await expect(page.getByRole("navigation")).toBeVisible();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+    await page.getByRole("button", { name: "Fechar menu" }).click();
+  }
+});
+
+test("section navigation remains visible and works without JavaScript", async ({ browser }) => {
+  const page = await browser.newPage({ javaScriptEnabled: false, viewport: { width: 320, height: 900 } });
+  await page.goto("/");
+  const navigation = page.getByRole("navigation");
+  await expect(navigation.getByRole("link")).toHaveText([
+    "Sobre", "Habilidades", "Experiência", "Formação", "Contato",
+  ]);
+  await navigation.getByRole("link", { name: "Formação" }).click();
+  await expect(page).toHaveURL(/#formacao$/);
+  await expect(page.locator("#formacao")).toBeInViewport();
+  await page.close();
+});
+
+test("language changes update open and closed responsive navigation", async ({ page }) => {
+  await openWeb(page);
+  await page.setViewportSize({ width: 320, height: 900 });
+  await page.getByRole("button", { name: "Abrir menu" }).click();
+  await page.locator(".site-header").getByRole("button", { name: "EN", exact: true }).click();
+  await expect(page.getByRole("navigation").getByRole("link")).toHaveText([
+    "About", "Skills", "Experience", "Education", "Contact",
+  ]);
+  await expect(page.getByRole("button", { name: "Close menu" })).toBeVisible();
+  await page.getByRole("button", { name: "Close menu" }).click();
+  await expect(page.getByRole("button", { name: "Open menu" })).toBeVisible();
+  await expect(page.locator(".site-header").getByRole("button", { name: "EN", exact: true })).toHaveAttribute("aria-pressed", "true");
+});
+
+test("keyboard activation toggles the menu with a localized accessible name", async ({ page }) => {
+  await openWeb(page);
+  await page.setViewportSize({ width: 320, height: 900 });
+  const toggle = page.getByRole("button", { name: "Abrir menu" });
+  await toggle.focus();
+  await page.keyboard.press("Enter");
+  await expect(page.getByRole("button", { name: "Fechar menu" })).toHaveAttribute("aria-expanded", "true");
+  await page.locator(".site-header").getByRole("button", { name: "EN", exact: true }).click();
+  await expect(page.getByRole("button", { name: "Close menu" })).toBeVisible();
+});
+
+test("narrow mode switching preserves the selected mode preference", async ({ page }) => {
+  await openWeb(page);
+  await page.setViewportSize({ width: 320, height: 900 });
+  await page.getByRole("button", { name: "Modo terminal" }).click();
+  await expect(page.getByLabel("Terminal")).toBeVisible();
+  await expect(page.getByRole("button", { name: "Modo web" })).toBeVisible();
+  expect(await page.evaluate(() => localStorage.getItem("portfolio-mode"))).toBe("terminal");
+  await page.reload();
+  await expect(page.getByLabel("Terminal")).toBeVisible();
+  await page.getByRole("button", { name: "Modo web" }).click();
+  await expect(page.locator(".site-header")).toBeVisible();
+  expect(await page.evaluate(() => localStorage.getItem("portfolio-mode"))).toBe("web");
+});
+
+test("all five open-menu links fit at 320px without horizontal overflow", async ({ page }) => {
+  await openWeb(page);
+  await page.setViewportSize({ width: 320, height: 900 });
+  await page.getByRole("button", { name: "Abrir menu" }).click();
+  const links = page.getByRole("navigation").getByRole("link");
+  await expect(links).toHaveCount(5);
+  for (const link of await links.all()) {
+    const bounds = await link.boundingBox();
+    expect(bounds.x).toBeGreaterThanOrEqual(0);
+    expect(bounds.x + bounds.width).toBeLessThanOrEqual(320);
+  }
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+});

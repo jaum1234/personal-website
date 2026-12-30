@@ -14,7 +14,10 @@
   <body>
     <header class="site-header">
       <a class="brand" href="#inicio">joão@portfolio:~$</a>
-      <nav aria-label="Navegação principal" data-i18n-aria="navLabel">
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-navigation" data-i18n-aria="openMenu" hidden>
+        <span aria-hidden="true">☰</span>
+      </button>
+      <nav id="site-navigation" aria-label="Navegação principal" data-i18n-aria="navLabel">
         <a href="#sobre" data-i18n="navAbout">Sobre</a>
         <a href="#habilidades" data-i18n="navSkills">Habilidades</a>
         <a href="#experiencia" data-i18n="navExperience">Experiência</a>
