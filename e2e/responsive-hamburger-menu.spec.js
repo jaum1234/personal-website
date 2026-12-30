@@ -143,10 +143,13 @@ test("keyboard activation toggles the menu with a localized accessible name", as
   await page.setViewportSize({ width: 320, height: 900 });
   const toggle = page.getByRole("button", { name: "Abrir menu" });
   await toggle.focus();
-  await page.keyboard.press("Enter");
+  await expect(toggle).toBeFocused();
+  await page.keyboard.press("Space");
   await expect(page.getByRole("button", { name: "Fechar menu" })).toHaveAttribute("aria-expanded", "true");
+  await page.keyboard.press("Enter");
+  await expect(page.getByRole("button", { name: "Abrir menu" })).toHaveAttribute("aria-expanded", "false");
   await page.locator(".site-header").getByRole("button", { name: "EN", exact: true }).click();
-  await expect(page.getByRole("button", { name: "Close menu" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Open menu" })).toBeVisible();
 });
 
 test("narrow mode switching preserves the selected mode preference", async ({ page }) => {

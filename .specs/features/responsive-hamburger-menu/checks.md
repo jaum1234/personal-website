@@ -76,7 +76,7 @@ Proof: run menu | ✓ all five open-menu links fit at 320px without horizontal o
 ## Handoff
 
 - **Settled mid-build:** none
-- **Dispatched:** none - implementation author must hand off to parent for independent verification
-- **Boundary:** open
+- **Dispatched:** none - parent will dispatch the independent verifier; implementation author did not dispatch
+- **Boundary:** C1-C13 implemented at `3aede84`; mechanical proofs pending
 - **Abandoned:** none
 - **Walked:** not yet
