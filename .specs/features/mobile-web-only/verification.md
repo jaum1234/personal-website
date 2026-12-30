@@ -1,7 +1,7 @@
 # Mobile web-only verification
 
 **Verdict**: PASS
-**Proofs**: `proofs.md` at d9b2f6c
+**Proofs**: `proofs.md` at ec4eeea
 **Verifier**: independent sub-agent (author != verifier)
 
 ## Checks
