@@ -127,11 +127,17 @@ test("responsive header controls remain visible without horizontal overflow", as
 test("section navigation remains visible and works without JavaScript", async ({ browser }) => {
   const page = await browser.newPage({ javaScriptEnabled: false, viewport: { width: 320, height: 900 } });
   await page.goto("/");
+  const header = page.locator(".site-header");
   const navigation = page.getByRole("navigation");
   await expect(page.locator("button[aria-controls='site-navigation']")).toBeHidden();
   await expect(navigation.getByRole("link")).toHaveText([
     "Sobre", "Habilidades", "Experiência", "Formação", "Contato",
   ]);
+  const headerBounds = await header.boundingBox();
+  const navigationBounds = await navigation.boundingBox();
+  const mainBounds = await page.locator("main").boundingBox();
+  expect(navigationBounds.y + navigationBounds.height).toBeLessThanOrEqual(headerBounds.y + headerBounds.height + 1);
+  expect(mainBounds.y).toBeGreaterThanOrEqual(headerBounds.y + headerBounds.height);
   await navigation.getByRole("link", { name: "Formação" }).click();
   await expect(page).toHaveURL(/#formacao$/);
   await expect(page.locator("#formacao")).toBeInViewport();

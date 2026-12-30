@@ -1,9 +1,9 @@
 # responsive-hamburger-menu proofs
 
-**HEAD**: 3b54a27
+**HEAD**: 703ed28
 **Tree**: clean
 **Shell**: /bin/sh
-**Result**: 14 pass, 0 fail
+**Result**: 15 pass, 0 fail
 
 | Check | Proof | Result |
 | --- | --- | --- |
@@ -20,6 +20,7 @@
 | C11 | `run menu / ✓ keyboard activation toggles the menu with a localized accessible name` | pass |
 | C12 | `run menu / ✓ narrow mode switching preserves the selected mode preference` | pass |
 | C13 | `run menu / ✓ all five open-menu links fit at 320px without horizontal overflow` | pass |
+| C14 | `run menu / ✓ dropdown opens below header without expanding the header at 320, 768, and 1024px` | pass |
 | Build | `npm run check:pipeline` | pass |
 
 ## Output
@@ -27,19 +28,19 @@
 `Run menu` - exit 0
 
 ```
-  ✓   1 e2e/responsive-hamburger-menu.spec.js:4:1 › responsive menu preserves the requested header at 320, 768, and 1024px (622ms)
-  ✓   2 e2e/responsive-hamburger-menu.spec.js:28:1 › menu toggle opens the ordered Portuguese links and closes on a second activation (266ms)
-  ✓   3 e2e/responsive-hamburger-menu.spec.js:43:1 › selecting a section navigates and closes the menu (476ms)
-  ✓   4 e2e/responsive-hamburger-menu.spec.js:53:1 › outside click closes the menu (217ms)
-  ✓   5 e2e/responsive-hamburger-menu.spec.js:61:1 › Escape closes the menu and returns focus to its toggle (195ms)
-  ✓   6 e2e/responsive-hamburger-menu.spec.js:72:1 › mode switching closes the menu and terminal retains separate controls (269ms)
-  ✓   7 e2e/responsive-hamburger-menu.spec.js:87:1 › crossing the desktop breakpoint resets the menu and restores desktop navigation (210ms)
-  ✓   8 e2e/responsive-hamburger-menu.spec.js:100:1 › responsive header controls remain visible without horizontal overflow (477ms)
-  ✓   9 e2e/responsive-hamburger-menu.spec.js:127:1 › section navigation remains visible and works without JavaScript (489ms)
-  ✓  10 e2e/responsive-hamburger-menu.spec.js:141:1 › language changes update open and closed responsive navigation (259ms)
-  ✓  11 e2e/responsive-hamburger-menu.spec.js:155:1 › keyboard activation toggles the menu with a localized accessible name (196ms)
-  ✓  12 e2e/responsive-hamburger-menu.spec.js:169:1 › narrow mode switching preserves the selected mode preference (266ms)
-  ✓  13 e2e/responsive-hamburger-menu.spec.js:183:1 › all five open-menu links fit at 320px without horizontal overflow (235ms)
+  ✓   2 e2e/responsive-hamburger-menu.spec.js:28:1 › menu toggle opens the ordered Portuguese links and closes on a second activation (247ms)
+  ✓   3 e2e/responsive-hamburger-menu.spec.js:43:1 › selecting a section navigates and closes the menu (484ms)
+  ✓   4 e2e/responsive-hamburger-menu.spec.js:53:1 › outside click closes the menu (216ms)
+  ✓   5 e2e/responsive-hamburger-menu.spec.js:61:1 › Escape closes the menu and returns focus to its toggle (199ms)
+  ✓   6 e2e/responsive-hamburger-menu.spec.js:72:1 › mode switching closes the menu and terminal retains separate controls (278ms)
+  ✓   7 e2e/responsive-hamburger-menu.spec.js:87:1 › crossing the desktop breakpoint resets the menu and restores desktop navigation (226ms)
+  ✓   8 e2e/responsive-hamburger-menu.spec.js:100:1 › responsive header controls remain visible without horizontal overflow (491ms)
+  ✓   9 e2e/responsive-hamburger-menu.spec.js:127:1 › section navigation remains visible and works without JavaScript (475ms)
+  ✓  10 e2e/responsive-hamburger-menu.spec.js:141:1 › language changes update open and closed responsive navigation (274ms)
+  ✓  11 e2e/responsive-hamburger-menu.spec.js:155:1 › keyboard activation toggles the menu with a localized accessible name (192ms)
+  ✓  12 e2e/responsive-hamburger-menu.spec.js:169:1 › narrow mode switching preserves the selected mode preference (292ms)
+  ✓  13 e2e/responsive-hamburger-menu.spec.js:183:1 › all five open-menu links fit at 320px without horizontal overflow (358ms)
+  ✓  14 e2e/responsive-hamburger-menu.spec.js:197:1 › dropdown opens below header without expanding the header at 320, 768, and 1024px (535ms)
 
-  13 passed (5.1s)
+  14 passed (5.8s)
 ```

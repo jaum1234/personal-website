@@ -452,11 +452,6 @@ h2 {
   }
 
   .site-header nav {
-    position: absolute;
-    z-index: 1;
-    top: 100%;
-    right: 0;
-    left: 0;
     order: 4;
     flex: 1 0 100%;
     flex-direction: column;
@@ -465,6 +460,14 @@ h2 {
     padding: 8px clamp(20px, 7vw, 104px);
     border-bottom: 1px solid var(--line);
     background: #10120f;
+  }
+
+  .site-header.menu-enhanced nav {
+    position: absolute;
+    z-index: 1;
+    top: 100%;
+    right: 0;
+    left: 0;
   }
 
   .site-header nav a {
