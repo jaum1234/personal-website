@@ -262,7 +262,9 @@ test("last section link remains reachable with enlarged text in a short viewport
 
   const dropdown = page.getByRole("navigation");
   const lastLink = dropdown.getByRole("link", { name: "Contato" });
+  const headerBounds = await page.locator(".site-header").boundingBox();
   const dropdownBounds = await dropdown.boundingBox();
+  expect(dropdownBounds.y).toBeGreaterThanOrEqual(headerBounds.y + headerBounds.height - 1);
   expect(dropdownBounds.y + dropdownBounds.height).toBeLessThanOrEqual(200);
   const scrollability = await dropdown.evaluate((element) => ({
     clientHeight: element.clientHeight,
